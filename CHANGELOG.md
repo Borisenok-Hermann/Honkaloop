@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 – 2026-12-30
+
+- Neue 3D-Autos: rundliche Spielzeugautos mit Gesicht, Kontur und glänzendem Lack; Sonderfahrzeuge passend dazu
+- Neue 3D-Umgebung: Bäume, Häuser, Palmen, Tannen, Kakteen, Hochhäuser und alle Stadtgebäude; neue Startwelt „Bonbonstadt“
+- Komplett neues Menü mit Logo und Startbildschirm, neue Anzeigen, Knöpfe, Karten und Schriften (liegen jetzt im Projekt)
+- Neues App-Icon
+
 ## 1.0.1 – 2026-12-30
 
 - Das Spiel heißt jetzt Honkaloop (vorher Farbkreisel); der Spielstand wird übernommen

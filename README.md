@@ -13,7 +13,7 @@ Schick Autos aus den Warteschlangen auf die Ringstraße. Jedes parkt oben in der
 
 ## Aufbau
 
-- `index.html`: das Spiel, `cars/`: vorgerenderte 3D-Autos
+- `index.html`: das Spiel, `cars/`: vorgerenderte 3D-Autos und Kulisse, `fonts/`: Schriften Lilita One und Nunito (SIL Open Font License)
 - `werkzeug/`: Automodelle mit Bildausgabe (`render.html`, `render.py`, braucht das npm-Paket three) und Level-Generator (`gen.js`, `core.js`)
 
 ## Versionen
