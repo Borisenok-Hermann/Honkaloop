@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 – 2026-12-30
+
+- Autoupdate: Neue Versionen werden auf dem Startbildschirm von selbst geladen, nie bei angefangenem Level (dort erscheint nur der Hinweis); geprüft wird beim Start und beim Zurückholen aus dem Hintergrund
+- „Was ist neu“ unter „Mehr“; geht nach einem Update einmal von selbst auf
+
 ## 1.1.1 – 2026-12-30
 
 - „Weiterempfehlen“ im Menü und nach jedem Level

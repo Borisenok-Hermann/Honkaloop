@@ -191,6 +191,7 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
 .sfoot button{display:flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 11px;border-radius:14px;background:var(--y);color:#6b3a00;font:800 15px/1 Nunito,sans-serif;box-shadow:0 4px 0 #d98e00}
 .sfoot button:active{transform:translateY(3px);box-shadow:0 1px 0 #d98e00}
 .sfoot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#newsList{overflow-y:auto;flex:1;min-height:0;padding:0 6px}#newsList h3{display:flex;align-items:baseline;gap:9px;margin:2px 0 6px;font:400 20px/1.2 "Lilita One",Nunito,sans-serif;color:var(--v)}#newsList h3 small{font:700 13px Nunito,sans-serif;color:#77719f}#newsList ul{margin:0 0 16px;padding-left:20px;font-weight:700;font-size:15px;line-height:1.45;color:#4a4f78}#newsList li{margin-bottom:4px}#newsList li::marker{color:var(--y)}
 .mlist .ver{text-align:center;line-height:1.5;color:#77719f}
 .sdock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .sd{background:none;color:#fff;font:800 13px/1.2 Nunito,sans-serif;display:grid;justify-items:center;gap:6px;padding:0;white-space:nowrap}
@@ -245,6 +246,7 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
     <button class="mr" id="upBtn"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Upgrades</span><small id="upBd">0</small></button>
     <button class="mr" id="albumBtn"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 8h5M12 12h5"/></svg><span>Album</span><small id="albumBd">0/6</small></button>
     <button class="mr" id="achBtn"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Erfolge</span><small id="achBd">0</small></button>
+    <button class="mr" id="newsBtn"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6 .6-4.5 4 1.3 6L12 16.100l-5.200 3.100 1.300-6-4.500-4 6-.6z"/></svg><span>Was ist neu</span></button>
     <button class="mr" id="howBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 16.8v.1"/></svg><span>So geht’s</span></button>
     <div class="m2"><button class="mr" id="musBtn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik an</span></button><button class="mr" id="sndBtn" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ton</span></button></div>
     <button class="mr" id="aboutBtn"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg><span>Kaffee spendieren</span></button>
@@ -254,6 +256,11 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
     <div class="ver" id="ver"></div>
     <div class="ver">© 2026 Dennis Hermann · Alle Rechte vorbehalten<br>Schriften: Lilita One und Nunito (SIL Open Font License)</div>
   </div>
+</div></div>
+<div class="ov hide" id="ovNews"><div class="card shop">
+  <div class="ptitle"><h2>Was ist neu</h2><button class="x" id="newsX" aria-label="Schließen">×</button></div>
+  <div id="newsList"></div>
+  <button class="big" id="newsOk">Alles klar</button>
 </div></div>
 <div class="ov hide" id="ovHow"><div class="card shop">
   <div class="ptitle"><h2>So geht’s</h2><button class="x" id="howX" aria-label="Schließen">×</button></div>
@@ -315,7 +322,7 @@ const PAL=['#ff3344','#ffc21f','#2b84ff','#1fc466','#9a4dff','#ff70c4','#f3f5fa'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='1.1.1';
+const VERSION='1.2.0';
 const FONT="'Lilita One',Nunito,ui-rounded,system-ui,sans-serif";
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -1517,7 +1524,7 @@ function openPanel(html,onMount){
   const x=$('panel').querySelector('.x');if(x)x.onclick=closePanel;
   if(onMount)onMount($('panel'));
 }
-function closePanel(){$('ovPanel').classList.add('hide');if(chestAnim)cancelAnimationFrame(chestAnim);if(wheelAnim)cancelAnimationFrame(wheelAnim);updMenu();if(panelFrom&&!(panelFrom==='ovFail'&&state!=='fail'))$(panelFrom).classList.remove('hide');if(state==='panel')state=panelPrev;panelFrom=null}
+function closePanel(){$('ovPanel').classList.add('hide');if(chestAnim)cancelAnimationFrame(chestAnim);if(wheelAnim)cancelAnimationFrame(wheelAnim);updMenu();if(panelFrom&&!(panelFrom==='ovFail'&&state!=='fail'))$(panelFrom).classList.remove('hide');if(state==='panel')state=panelPrev;panelFrom=null;if(updVer)autoUpdate()}
 const ptitle=t=>`<div class="ptitle"><h2>${t}</h2><button class="x" aria-label="Schließen">×</button></div>`;
 
 /* ---------- Helfer ---------- */
@@ -1754,7 +1761,7 @@ function openUps(){
   });
 }
 $('moreBtn').onclick=()=>{au();updMenu();$('ovMore').classList.remove('hide')};$('moreX').onclick=()=>$('ovMore').classList.add('hide');
-$('ovMore').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='ovMore'||b&&['upBtn','albumBtn','achBtn','restartAll','howBtn','aboutBtn'].includes(b.id))$('ovMore').classList.add('hide')},true);
+$('ovMore').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='ovMore'||b&&['upBtn','albumBtn','achBtn','restartAll','howBtn','newsBtn','aboutBtn'].includes(b.id))$('ovMore').classList.add('hide')},true);
 $('howBtn').onclick=()=>$('ovHow').classList.remove('hide');$('howX').onclick=()=>$('ovHow').classList.add('hide');
 $('cityBtn').onclick=openCity;$('upBtn').onclick=openUps;
 
@@ -1801,14 +1808,45 @@ $('updBtn').onclick=async()=>{
   }catch(e){l.textContent='Neu laden';b.dataset.ready='1'}
   b.classList.remove('spin');
 };
-setTimeout(()=>{checkUpdate().then(v=>{if(newer(v,VERSION))showUpd(v)}).catch(()=>{})},2500);
+/* Autoupdate: lädt eine neue Version von selbst, aber nur auf dem Startbildschirm und nie bei angefangenem Level */
+let updVer='',updAt=0;
+const LS=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const idleStart=()=>!introDone&&!$('ovStart').classList.contains('hide')&&['ovPanel','ovShop','ovMore','ovHow','ovNews','ovAbout'].every(i=>$(i).classList.contains('hide'));
+function autoUpdate(){
+  if(!updVer)return;
+  const [v,t]=(LS('honkaloop-upd')||'|0').split('|'); // dieselbe Version höchstens alle 10 Minuten von selbst versuchen
+  if(idleStart()&&!(v===updVer&&Date.now()-t<6e5)){LS('honkaloop-upd',updVer+'|'+Date.now());$('playBtn').textContent='Wird aktualisiert …';$('playBtn').disabled=true;setTimeout(reloadFresh,350)}
+  else showUpd(updVer);
+}
+function lookForUpdate(){if(Date.now()-updAt<60000)return;updAt=Date.now();checkUpdate().then(v=>{if(newer(v,VERSION)){updVer=v;autoUpdate()}}).catch(()=>{updAt=0})}
+setTimeout(lookForUpdate,200);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(lookForUpdate,400)});
+window.addEventListener('pageshow',e=>{if(e.persisted)lookForUpdate()});
+
+/* Was ist neu */
+const LOG=[
+  {v:'1.2.0',d:'30.12.2026',t:['Honkaloop aktualisiert sich jetzt von selbst','„Was ist neu“ zeigt dir die Änderungen jeder Version']},
+  {v:'1.1.1',d:'30.12.2026',t:['Weiterempfehlen: Schick Honkaloop an Freunde','Kaffee spendieren direkt auf dem Startbildschirm']},
+  {v:'1.1.0',d:'30.12.2026',t:['Neue 3D-Autos mit Gesicht und glänzendem Lack','Neue 3D-Umgebung in allen fünf Welten','Neues Menü, neue Knöpfe und neues Icon']},
+  {v:'1.0.1',d:'30.12.2026',t:['Das Spiel heißt jetzt Honkaloop']},
+  {v:'1.0.0',d:'30.12.2026',t:['Die erste Version: 300 Level, Ringstraße und Farbspuren']}
+];
+function openNews(since){
+  const l=since?LOG.filter(e=>newer(e.v,since)):LOG;
+  $('newsList').innerHTML=(l.length?l:LOG.slice(0,1)).map(e=>`<h3>Version ${e.v}<small>${e.d}</small></h3><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+  $('newsList').scrollTop=0;$('ovNews').classList.remove('hide');
+}
+const closeNews=()=>{$('ovNews').classList.add('hide');autoUpdate();dailyHello()};
+$('newsX').onclick=$('newsOk').onclick=closeNews;$('newsBtn').onclick=()=>openNews();
+function dailyHello(){if(save.daily.last!==today()&&!updVer&&!introDone&&!$('ovStart').classList.contains('hide')&&['ovPanel','ovNews','ovMore'].every(i=>$(i).classList.contains('hide')))openDaily()}
+{const seen=LS('honkaloop-seen'),old=save.lv4>1||coins>0;LS('honkaloop-seen',VERSION);if(seen?newer(VERSION,seen):old)openNews(seen||'1.1.1')}
 
 $('playBtn').textContent=save.lv4>1?`Level ${save.lv4} spielen`:'Spielen';
 
 
 startLevel(save.lv4,'menu');
 updMenu();checkAch();
-setTimeout(()=>{if(save.daily.last!==today()&&!$('ovStart').classList.contains('hide')&&$('ovPanel').classList.contains('hide'))openDaily()},900);
+setTimeout(dailyHello,900);
 let rz=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)});ro.observe(document.documentElement);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>buildBg());
 window.honkaloop={state:()=>state,give:n=>{coins+=n;save.coins=coins;store();updHud()},level:n=>{hideAll();startLevel(n)},calm:()=>calm(),
