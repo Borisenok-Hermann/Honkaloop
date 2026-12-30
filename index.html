@@ -322,7 +322,7 @@ const PAL=['#ff3344','#ffc21f','#2b84ff','#1fc466','#9a4dff','#ff70c4','#f3f5fa'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='1.2.0';
+const VERSION='1.3.0';
 const FONT="'Lilita One',Nunito,ui-rounded,system-ui,sans-serif";
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -447,276 +447,90 @@ function fromLevel(D,cap){const G=geo(D.l.length,D.k);return{G,S:{K:D.k,cap:cap|
   lanes:D.l.map((s,i)=>({c:[...s].map(cc),gate:D.g?D.g[i]==='1':false,closed:false,lock:D.u?D.u[i]:0}))}}}
 const LEVELS=[{"k":4,"l":["aaba","caac","baab"],"q":["bcaa","caaa"],"s":"11110000"},{"k":4,"l":["accc","cacc","bcaa"],"q":["abbb","abbc","abba"],"s":"202122011100"},{"k":4,"l":["bbdb","cbcc","cccb","abbb"],"q":["adaa","acad","caad"],"s":"212100220011"},{"k":4,"l":["ccba","bcdd","abad","daba"],"q":["acbbacac","cbcbcccc"],"s":"1000111101100100"},{"k":4,"l":["aaac","ccdc","ddaa","accc"],"q":["bba","bad","bc"],"s":"22011100"},{"k":4,"l":["bddc","cbaa","acba","dbbd"],"q":["dbdb","bcdb","bdbb"],"s":"121022011020"},{"k":4,"l":["ccaa","acca","baab","dbcc"],"q":["dabb","adbb","ccbd"],"s":"022210201011"},{"k":4,"l":["bccc","dbbb","aadd","abbb"],"q":["bdbbbcaa","aaabcccc"],"g":"0110","s":"0011111011100000"},{"k":4,"l":["bbbe","eecb","cacb","abba"],"q":["cadd","aadd","aaeb"],"g":"0001","s":"002002212111"},{"k":4,"l":["bbdb","ddcc","acbd","cadc"],"q":["cdaa","cdaa","cada"],"s":"121002120201"},{"k":4,"l":["cddd","accc","baaa","cbbb"],"q":["ddda","daac","cdac"],"g":"0101","s":"211110022200"},{"k":4,"l":["ccba","aadd","ddaa","bada"],"q":["dDcd","cDbB","dddA"],"g":"1010","s":"010210112202"},{"k":4,"l":["ccee","bbea","acab","ebee"],"q":["eCDCDE","eceCd","ecEDA"],"g":"0101","s":"2200210000111221"},{"k":5,"l":["bbbaa","eeeaa","addaa","caaaa","eeaae"],"q":["edaeccb","eebeced","deeeca"],"s":"01022110100110012222"},{"k":4,"l":["dddc","cddd","bdba","ccdd"],"q":["cddbaa","cdcabc"],"g":"0101","s":"000100011111"},{"k":4,"l":["bbaa","ddab","abaa","cacc"],"q":["acbddd","ccbdd","ccbbd"],"g":"0011","s":"1211011202200200"},{"k":4,"l":["accc","eaae","dedd","bbbd"],"q":["daaeaa","aadbc","aadda"],"g":"0010","s":"2100000102222111"},{"k":5,"l":["dDadd","cDDDd","bbBAc","aBCAa"],"q":["acabbbb","bdababd","cabbbb"],"g":"1010","s":"02022011111221120000"},{"k":4,"l":["dDAa","abdd","cddc","daaa","eDac"],"q":["bbBDddDE","bbbEBAeC"],"s":"0010010101001111"},{"k":4,"l":["dcca","bddd","ddbb","bdbd"],"q":["dDBbDbaC","daaBBBBc"],"g":"0101","s":"0000000011111111","h":1},{"k":4,"l":["caaa","acbb","aacc","caac"],"q":["cbbcdb","cbccd","bbcdd"],"s":"0111101002020222"},{"k":4,"l":["addd","dbbd","bddb","aabb"],"q":["baacab","baccb","bdacb"],"g":"1010","s":"1010200022210211"},{"k":5,"l":["bbbde","ddbaa","edbdd","eeedd","cedda"],"q":["addddea","cedddce","cdddec"],"s":"12120202221100011100"},{"k":5,"l":["ccDdd","ddAAc","bcCCb","abbBb","aDdDb"],"q":["baBaC","dCcaC","dBAAa"],"g":"01010","s":"000002222211111"},{"k":4,"l":["ccaa","dcdd","bcdd","adaa"],"q":["ccaa","dcdb","cbab"],"g":"0101","x":[[[1,0],[2,0]]],"s":"12011102200"},{"k":4,"l":["bCCc","dbBd","aDbc","cdbb"],"q":["bdba","dcac","dadc"],"g":"0101","x":[[[0,0],[1,0]]],"s":"11122002021"},{"k":4,"l":["abbc","cbaa","acca","badd"],"q":["dABDDBBb","dabdDBBB"],"g":"0001","s":"0001111100100101"},{"k":5,"l":["aaabb","eecbe","bedca","eaaba","cbaab"],"q":["dDBEAacBEB","dAEeAadeCa"],"g":"10010","s":"01111110100011100000"},{"k":5,"l":["bbbbd","daddc","eedbc","ccccd","dcccc"],"q":["aeCCEac","aCcDeCD","aCcdcc"],"g":"01000","s":"00120111122100012220"},{"k":4,"l":["dBBb","bdDd","adBd","dDdb"],"q":["dcaa","ccdb","cdab"],"g":"1001","s":"100100222121","h":1},{"k":4,"l":["cccd","dcaa","abbb","bdcc"],"q":["cdcA","cBbc","cbbc"],"g":"1001","s":"001102021221"},{"k":5,"l":["babbb","dccaa","ccccd","aabcb","dbcdd"],"q":["dccdd","cbcdc","cbcdb"],"g":"10101","s":"101000022222111"},{"k":5,"l":["eaeed","ddadd","baeee","aaddd","cecbb"],"q":["eCAEA","dbABa","dAecC"],"u":[2,0,0,0,0],"x":[[[0,3],[1,3]],[[0,1],[1,1]]],"s":"2210101210221"},{"k":5,"l":["bdbce","eeeed","cbbbc","bbbbc","acacc"],"q":["aaadabb","aadbcbb","cacdab"],"g":"10110","u":[1,0,0,0,0],"s":"01112112222000010120"},{"k":4,"l":["addd","eaee","caaa","aaac"],"q":["cbcc","bbec","bcdc"],"s":"011110222200"},{"k":5,"l":["bBDaa","aAAcd","dCECc","cBccc","dDccc"],"q":["ccddcce","dedbcbc","deccce"],"u":[0,0,0,1,0],"x":[[[0,5],[1,5],[2,5]],[[1,0],[2,0]]],"s":"21112020001022201"},{"k":5,"l":["dcaaa","abbbb","bddaa","bdbad","caccc"],"q":["baabdac","ccadaab","cdddac"],"g":"10110","u":[0,0,0,0,2],"s":"00001012222001122111"},{"k":5,"l":["bbafc","ccced","fcddd","dbbcc","eaaaa"],"q":["aaeeeccffc","abcccfcaca"],"g":"10101","s":"11001010011011110000"},{"k":5,"l":["bDBcb","abDdd","ecbBb","dedEe","cAAbb"],"q":["bdcacdaed","dececdec","dcdeddec"],"g":"00011","s":"0120212000122110012002112"},{"k":4,"l":["aadb","decb","bada","eddc"],"q":["ccecda","dcbae","dccaa"],"g":"0110","u":[0,0,0,2],"s":"0011101000122222","h":1},{"k":4,"l":["aeee","eaed","dddb","bbbd","daad"],"q":["aEEACE","aDaaC","ccAAA"],"g":"01011","x":[[[0,2],[1,2],[2,2]]],"s":"11002211120002"},{"k":5,"l":["eedbb","bbbba","aaadd","ddbcc","cacbb"],"q":["cceeaacc","caecaba"],"g":"01100","u":[2,0,0,0,0],"s":"100001100101110"},{"k":5,"l":["aCbAf","fFFDd","cbeaa","bcEef","faBAf"],"q":["caFFbFDBB","fAAFbFeB","fCAFDdeB"],"u":[2,0,0,0,0],"s":"1202000022101102222110110"},{"k":5,"l":["abbeb","bbbcb","dbbbb","dddba","cddbc"],"q":["eebeaeC","adeDBCD","edEaEE"],"g":"10100","s":"11111122120200000022"},{"k":4,"l":["adDd","dcAa","cdAd","bCCd","dbAd"],"q":["dabaabba","ddaaabbb"],"g":"01101","u":[2,0,0,0,0],"s":"0001100001011111"},{"k":5,"l":["aacca","caabc","dddaa","bacac","cbbdd"],"q":["beadcbb","eeddbcb","eeddbc"],"g":"10101","u":[0,0,0,0,2],"x":[[[0,0],[1,0],[2,0]]],"s":"200000011222212111"},{"k":5,"l":["aacFf","fbDFf","dEACc","cCCce","eCdde"],"q":["eCabEAC","abABeed","aaeBAe"],"g":"01010","u":[0,0,0,0,1],"s":"22200200111120020111"},{"k":5,"l":["abBCc","cCCdd","dAACc","edAdd","bAABe"],"q":["ecedade","ecedaae","dceeab"],"g":"11010","s":"20102010001122022111"},{"k":5,"l":["ddffb","fddde","aeeed","dddda","badaa"],"q":["ecfac","cfdba","cadba","caddb"],"g":"10000","x":[[[1,2],[2,2]],[[1,4],[2,4],[3,4]]],"s":"11333022012313000"},{"k":5,"l":["cccbe","bcabd","debbd","abccc","ebecd"],"q":["cbbce","cbbca","bbccd","bbaca"],"g":"01100","x":[[[1,3],[2,3],[3,3]]],"s":"221131020333321000","h":1},{"k":5,"l":["abbbb","bbdda","cebbb","ebcad","deeed"],"q":["adcbbde","bdeceda","dcbbee"],"g":"01010","s":"01001011222020021121"},{"k":5,"l":["edbee","deede","bccaa","ceecd","abdeb"],"q":["adaddeaa","aaadcbd"],"g":"01100","s":"011100101100100"},{"k":5,"l":["cccCe","eDbAe","aECff","bCfFf","acaCc"],"q":["cacdead","cacbada","bcdbac"],"g":"01110","s":"00112111021201002202"},{"k":5,"l":["bbcdc","eeaad","ceedd","dadce","accdc"],"q":["cBaBDAf","dBAfdb","bBACaF","bFBcaF"],"g":"01100","s":"1112302022111000203330233"},{"k":5,"l":["eDDBe","aaabe","ceBce","deAEe","bEBBc"],"q":["eECEEBcecB","dcceBCaBcd"],"g":"10011","s":"01111101110000000011"},{"k":5,"l":["daabb","bbddd","dbddd","ecedb","aaeeb"],"q":["eBdcBEc","bBcceeB","bbebea"],"g":"01110","s":"02122000202200111111"},{"k":5,"l":["feefa","bffff","dbfda","cafaf","abffb"],"q":["ffcabdafb","abcaefbe","cdcbdbae"],"g":"10000","s":"2122112201110001122200000"},{"k":5,"l":["dfffb","fffbd","bdcff","cadde","ebffa"],"q":["edfebfdab","decfabda","cdcbbbff"],"g":"10000","s":"1221220102211111220000000"},{"k":5,"l":["ffACf","ccCbb","gGEBc","dGBba","aaCeg"],"q":["gcdeece","ededefe","faedcc"],"u":[0,0,0,0,1],"s":"00212012222110011100"},{"k":5,"l":["ceeed","dddce","bceaa","adbbd","ebeea"],"q":["dcDBdBe","dAABaaE","cbAbba"],"g":"01011","x":[[[0,3],[1,3]]],"s":"2021101000001211222","h":1},{"k":5,"l":["fffdb","ddbde","affae","ecedd","bedff"],"q":["facdddc","facddb","ffdfbf","afddcf"],"g":"01110","x":[[[1,0],[2,0]]],"s":"230212022111032103333000"},{"k":5,"l":["cCBbf","aDDcd","dbBbe","eAAFa","fACaa"],"q":["dedadff","decfdff","edfaaf"],"u":[0,1,0,0,0],"s":"01102122020121002011"},{"k":5,"l":["cbbdd","abbae","becbb","ffada","dddbe","eaaaf"],"q":["bcaacff","badcdaa","aaaded"],"g":"010110","u":[0,0,0,0,1,0],"s":"22222101012111100000"},{"k":6,"l":["bafbfa","ceedcc","dccccb","acbccc","ebdacb","bbdbdd"],"q":["dDbCAFeB","cCEDDaEC","fCEddee","feECfEb"],"s":"113331000232323200001311011222"},{"k":5,"l":["bcbbb","dbddd","abdae","caacc","ebcae"],"q":["acceb","accab","abcea"],"g":"10011","s":"222212101110000"},{"k":5,"l":["bcbcc","ebbbe","eeebe","aecbb","dabbd"],"q":["cDABCBEBD","cbBBCeCB","cAbdBEBA"],"x":[[[1,5],[2,5]]],"s":"000000000221111122221122"},{"k":5,"l":["aaeff","ebaec","feefb","caaed","dbcbc"],"q":["cdebbdb","abeaead","baebfa"],"g":"10010","u":[0,0,0,2,0],"s":"22122120201011101000"},{"k":5,"l":["faeee","bffff","eeeaf","cfadd","abbbc","daaae"],"q":["eedaaedee","aefacfaa","aeeafbcc"],"g":"100110","s":"2200010012200222210011111"},{"k":5,"l":["bbEEe","dDdbd","fddFb","dDdBd","aBAFb","bfFFa"],"q":["ebfdaBDCcfBcD","cFbAbDbfeBCD"],"g":"010110","u":[1,0,0,0,0,0],"s":"1111111101111000000000000"},{"k":5,"l":["dcdaa","edddd","cbbaa","bddba","dddec"],"q":["aaada","aaadb","caade","cdaee"],"s":"33333212220201101010","h":1},{"k":5,"l":["deaaa","edddd","aebbf","bdffc","cddfc"],"q":["ebbaadedcfdde","ecaaaeddaede"],"g":"10101","s":"1100100000000111010011111"},{"k":5,"l":["bacbb","faaaa","eccce","dbfdc","efeeb"],"q":["feffcfedd","fcefffec","ffeffcdc"],"g":"10000","s":"2200121121222102111000000"},{"k":5,"l":["cfaab","aeedf","daaab","facba","bdddd","ecfce"],"q":["eaBEC","ebdbE","bEFed","aBBdD"],"g":"000011","x":[[[0,0],[1,0]]],"s":"0013222220001333311"},{"k":5,"l":["eddfa","dgedf","gggfe","ccfbf","ffbbb","adfdd"],"q":["efgccae","edeeda","efebde","ceeaee"],"g":"101100","s":"2203322000100033113211312"},{"k":5,"l":["cdabb","bbdcd","dcbab","eddaa","aceee"],"q":["eDBae","aCbEE","aedeA","bBDAd"],"g":"11001","s":"03231113300300212122"},{"k":5,"l":["dcffe","ccbbc","accdb","faeee","cddcd"],"q":["ddccfcbfd","dfcbffca","ecadcaff"],"g":"00001","s":"0001000120222100212221111"},{"k":5,"l":["bFFAa","deFEd","fAAff","eeefa","cdBDe"],"q":["aAEDeeb","aCbfCab","ccaFeF"],"g":"01010","s":"22221111111000002200"},{"k":5,"l":["dcccc","eeeef","faddd","cddab","bfddc"],"q":["ecdcabd","adfcad","abfdab","aadcda"],"g":"10010","s":"0031023201311331002322201"},{"k":6,"l":["gafCaa","dFBEgc","aaeBAa","bEbFCc","cBBegf","eEffde"],"q":["dbagbfgfca","bfdeefdfeg","bbebafedaa"],"g":"000100","u":[1,0,0,0,0,0],"s":"012021111122122221100010200020"},{"k":5,"l":["cDFEd","dDABe","accee","bCcDb","adBCc"],"q":["ccafdbd","cabfaa","dfbbab","adebaf"],"g":"10101","x":[[[0,4],[1,4],[2,4]],[[1,0],[2,0]]],"s":"2311013323300302210210","h":1},{"k":5,"l":["cdeee","effdb","faeee","aaadd","bedbb"],"q":["aedEFAcDc","eeAeBAdd","eCCfAaDe"],"g":"00110","u":[0,1,0,0,0],"x":[[[0,7],[1,7]],[[0,6],[1,6],[2,6]]],"s":"0011101010220221222210"},{"k":5,"l":["agDGg","eDbDd","bDFcb","ccgGb","bBEAc","fFfbd"],"q":["edggadace","dfggbbdd","dbgaeddd"],"g":"000100","s":"0112211110220110002220020"},{"k":5,"l":["bCcCa","caCBc","eCcCc","dDFfa","aDDDc"],"q":["bcCAeBaCCeCeb","cCffaaAcCFaE"],"g":"11000","u":[0,0,0,0,1],"s":"0100011001000001001111111"},{"k":5,"l":["edbad","dfdae","adddd","badea","ccffd","fbdee"],"q":["abcAaDd","cebbed","eCBbba","eFBADe"],"u":[0,1,0,0,0,0],"s":"1332222212103301001313000"},{"k":5,"l":["fdcBf","eEbCb","bfbBc","aaEEe","eEEbf"],"q":["ccbCFAAff","fcCdCDBE","fCDfdEBA"],"g":"00010","x":[[[0,3],[1,3]],[[1,4],[2,4]]],"s":"20001112022010111002220"},{"k":5,"l":["dfbbb","efabb","babeb","cddde","fccdd"],"q":["dAbdFBeaDf","aefDFFcFFc"],"u":[2,0,0,0,0],"s":"11111111000000101000"},{"k":5,"l":["gdaae","bfddc","abgba","eaeec","cfdee","dbceg"],"q":["bdaacbdfebbbd","daeabgffegda"],"g":"101100","s":"0000010111000111101100101"},{"k":5,"l":["ddeeb","cbcff","eaeee","gefed","agdab"],"q":["caFFGEE","baeaGB","eAEagc","eADAce"],"g":"00010","x":[[[2,2],[3,2]]],"s":"033221200110012121230330"},{"k":5,"l":["dfgdg","gdaea","begcd","ddbbg","ebbff","acdeg","fggfe"],"q":["aEcbGaFg","fceBGGFF","dbDBCgD","bfEGEgE"],"g":"0010101","x":[[[1,4],[2,4]]],"s":"20000020221110011133311233332"},{"k":5,"l":["edddc","aaaee","fbbdd","cfffc","daeea"],"q":["deefdcb","eefedcb","fbfdff"],"u":[0,0,0,0,1],"s":"01001211121202100220","h":1},{"k":5,"l":["aacce","baaad","dddbf","ebbee","fbdad","ddbff"],"q":["fabaedc","ffacbfd","fbacbf"],"g":"001110","s":"21222111001000011022"},{"k":6,"l":["cafcca","faafdd","dcaaff","ccfccf","efdccc","beeeef"],"q":["ccfdcfcccfaf","acfacbbcbfed","bfaffcccaabc"],"g":"001110","s":"221121110220112112222121100200000000"},{"k":5,"l":["gEdCc","aGBEe","dGggd","dDgAa","bGGAg","ffgGd"],"q":["ecggfebdg","fgggdggc","adgfdbcb"],"x":[[[0,7],[1,7],[2,7]]],"s":"22210020222001001111120"},{"k":6,"l":["aafffg","bgccdd","gcbfdb","dbfacc","cbffff","fabcff"],"q":["febfeefgb","beabecgdb","dfffeceee","ebceecgca"],"g":"000001","x":[[[0,4],[1,4],[2,4]],[[0,0],[1,0]]],"s":"002031120223102211131003003232333"},{"k":5,"l":["dBBbd","aaaFf","baAae","bBAda","eBaDc","cbcCc"],"q":["cdeaaecdb","cdcfaefb","daafacdd"],"g":"001001","u":[0,0,0,2,0,0],"s":"2211111121220220021000000"},{"k":5,"l":["gEgEg","bfCcc","aBAag","dCCCg","ccfef","fCDDc"],"q":["gGEDCEcCB","eGBCEGAB","eEcdAgEF"],"g":"010010","s":"1121012112012221200020000"},{"k":5,"l":["ecbbb","deebe","eeeed","aecfe","cdeee","bdeab"],"q":["dbDDeFdFB","bacFEdAc","efbeEDAE"],"g":"110010","u":[0,0,0,0,2,0],"s":"0001211000222000111122212"},{"k":6,"l":["eeeege","ggdgbb","bgcgdg","agaaef","dggfhe","heeefg"],"q":["egcdhdggfgcg","agfggchcagdb","gcfhgahbeggb"],"u":[0,2,0,0,0,0],"s":"011012112222111102200012101220200200"},{"k":6,"l":["bddghg","gdghfa","dbbhca","gggggb","cechgh","hhdddd"],"q":["hfadefdfge","hhbhccbedh","aadcgffeea"],"g":"101000","u":[0,2,0,0,0,0],"s":"000022000220220202221111111111"},{"k":6,"l":["caaacc","adeaaf","dfcfdf","fffabd","bfaafc","ebbacd"],"q":["eeebaaedbd","addfdaeeaf","adeadeeeaf"],"g":"010101","x":[[[0,9],[1,9]]],"s":"11002000001100121111122222222","h":1},{"k":5,"l":["edcac","cfddd","fbaee","bbbbc","ccecf"],"q":["caFBEEeFD","cFfBecEA","ffbabefb"],"g":"01000","u":[0,0,0,0,1],"s":"1112200011120220022201010"},{"k":6,"l":["eecddf","deeegd","aedece","beebbf","faddda","eefffa"],"q":["aafebefee","geeebgffc","edeggddfc","fbegcedce"],"g":"100000","x":[[[0,5],[1,5],[2,5]],[[0,8],[1,8],[2,8]]],"s":"21123301000011323222331031033220"},{"k":6,"l":["gAAggg","cCDFee","fggCDg","dFcCcf","bcAGbc","aDFGCb"],"q":["efCcEBcCB","eaDCGFCFF","cgcAEFbGE","ffCeDeEeE"],"u":[0,0,1,0,0,0],"x":[[[2,3],[3,3]],[[2,4],[3,4]]],"s":"2221100133322001121221112300000333"},{"k":6,"l":["ffdaaa","bcaafd","agaecc","dabfag","eebbaf","gaaaff","gddggg"],"q":["ffeaaaaadaggaacfab","faaacgefeagaaaabcg"],"s":"111110111111001101000111100000000000"},{"k":6,"l":["dEEBEe","cbffAb","eCDbEb","aCcdEe","aaaEEe","eAADdd"],"q":["bedaeced","eecedeff","aeefdae","daeadfe"],"g":"100100","u":[0,0,0,0,1,0],"s":"321001100300103112022333113222"},{"k":5,"l":["bbbhc","cfacc","hchhc","ebccc","geeed","dbdaa"],"q":["ecgacBghb","cAbbCfGB","ccDFgfdF"],"x":[[[0,3],[1,3]]],"s":"222222022111001000001111"},{"k":6,"l":["daAAAc","cgddFf","fBBbcf","eFBDAa","dFcEDd","defCce"],"q":["deedddefgccd","gbegcgegdedf","ffdccedbcefd"],"s":"222222202201202021000001101100111111"},{"k":5,"l":["dddba","aaabf","fcbca","eaaab","baffd","beebb"],"q":["bcedcbbgb","cceggfba","ccgbbgcc"],"u":[0,2,0,0,0,0],"s":"0200000211101022220121121"},{"k":6,"l":["fcgafg","dgagfd","cdadfg","gacbge","edgcee","ggfgdd","abagfb"],"q":["ddgfbafffbdcaga","geggfgafebddaca"],"g":"0100101","s":"101111011000000101000110010111"},{"k":6,"l":["ddddda","gaedgd","fdbbdg","bgabdd","afadfe","eeecgb"],"q":["cfddabfbdg","ccbdbbdbfe","ccbbbbbbbd"],"g":"000001","u":[0,2,0,0,0,0],"x":[[[0,7],[1,7],[2,7]]],"s":"1110222021110222000012002211","h":1},{"k":6,"l":["faaGCg","gDCFGd","dAEgGd","agcCDf","eGaAfd","bEAAGa"],"q":["cbcggdbggdad","cacgfebgbgfc","cccgdeagebdd"],"g":"100010","s":"000002200000002222112222221111111111"},{"k":6,"l":["fFFFAb","eFADfe","cAFFcf","bEfBBe","dFFFgc","geBEaa"],"q":["ffaaagabe","bebgedebc","feebadcdc","ffbbgdaag"],"g":"001100","u":[0,0,1,0,0,0],"x":[[[0,6],[1,6]],[[1,0],[2,0]]],"s":"1222001302230222311113330013311030"},{"k":6,"l":["fababa","gbffda","bffegb","bggggg","ebbbeb","abebaf","degeeg"],"q":["fECAeCff","gAfaEDeG","cDDaaec","cFDGCFA"],"g":"1000000","u":[0,0,0,0,0,0,2],"s":"200002032011023201221113313133"},{"k":6,"l":["bccbff","adaaee","cbbhcc","ehdhaa","dcccah","gahhhe","fcdegh"],"q":["gcfchfccadfabcgadc","dhdchecdagdabgddhc"],"x":[[[0,6],[1,6]]],"s":"01101001100110110101011000000101111"},{"k":5,"l":["abdfe","dedbb","efgdf","faaaa","gdfge","efeed"],"q":["cCDcAFAeF","cBEGDAfe","cbdaDAGf"],"g":"000001","x":[[[0,6],[1,6],[2,6]],[[0,7],[1,7]]],"s":"1111102201002222002210"},{"k":6,"l":["bcbfcc","aebagg","dacgha","edebbe","caceea","fdaeef"],"q":["bHBAEgDH","bhBEADHe","bBafFgh","bFAdEgA"],"g":"100000","s":"212222332331013131100131020000"},{"k":6,"l":["bEhBFf","aBBDGe","fDFCce","ececFd","dBeAed","gbAdhe","cECBDb"],"q":["gbcdHedCHfhe","gBhFbaDCgFfG","bCdfFADECfCA"],"u":[0,0,1,0,0,0,0],"x":[[[0,11],[1,11]]],"s":"21220000021100001111112200111222222"},{"k":6,"l":["deeacf","cdbgdc","acdddc","bafcbb","fcdcda","ebddfb"],"q":["ffGDGggbgcGB","eFFGFggCCBfb","edFGEFAAcBbG"],"g":"100010","s":"000210000000222222012011121111111222"},{"k":6,"l":["effdgh","faaegf","dbhggg","hehcgf","ageehd","cdbagc","bddcff"],"q":["fhfbfghhah","cdfddghdeb","abdfhhcgdg"],"g":"1000000","x":[[[0,5],[1,5],[2,5]],[[0,7],[1,7],[2,7]]],"s":"20000122101211212011121200"},{"k":6,"l":["ddffcd","adeadf","fgbeee","baacae","edaaaa","cfadee"],"q":["egCAgAEADDad","eBCAbcGDDADD","dbFgBdEddAAG"],"g":"010001","s":"111110122222100000212110101202222000","h":1},{"k":6,"l":["efedde","fgaeef","afeeef","cfgbbf","deffce","bafefb"],"q":["dfcecfefgb","dgfgeaceef","aeabfdcefg"],"g":"000010","x":[[[0,0],[1,0],[2,0]],[[0,1],[1,1]]],"s":"111100000002101122121122222"},{"k":6,"l":["gCCEeb","eACGFf","aaGFAa","cGGGab","aGGGge","bfbagd"],"q":["dagbaggce","dgbbfggab","dbaafaaca","dbbaadebg"],"x":[[[1,1],[2,1],[3,1]],[[2,4],[3,4]]],"s":"000003102211312322211310320313202"},{"k":6,"l":["dggdda","aaabbf","fgbhdc","cggdaf","hddace","baeecg","ghbbca"],"q":["aGAEhHfdbhHD","hgEHHfgBBAHB","gDeGHbDbFADC"],"g":"0100010","x":[[[0,2],[1,2],[2,2]]],"s":"2121000002212200022222001110110111"},{"k":6,"l":["fffffe","ehhgdd","gfheff","hgfffh","dhadcc","bffagf"],"q":["fhFcBAEGg","fDaBHdhCH","efFBhCfFa","eFHBAcFFB"],"g":"001000","x":[[[0,0],[1,0]]],"s":"03111111321320230133202003032223200"},{"k":6,"l":["cfeeee","dbddbb","bccdfc","fccgba","aggcdd","ggbbcc"],"q":["cgccbcacfgeb","cfgfaecageeg","bcbbegcageee"],"u":[0,0,1,0,0,0],"s":"001002011002121220001102012122211221"},{"k":6,"l":["hcggdd","ecdhad","ddfbff","cddbfc","ffbfff","afcceg"],"q":["gfafbhffdb","gadfhbffee","eaegdhafhd"],"g":"000100","x":[[[0,7],[1,7]]],"s":"22222202110000101121100121020"},{"k":6,"l":["hhbbff","ggeehh","fhhcce","bhfdad","dfbcce","eehffc"],"q":["hGgBAbbgABhHBGaFcg","dgHgBGDafbDbGAgfFf"],"g":"010011","s":"001100001000000011111000001111111111"},{"k":6,"l":["deagae","gafbdh","edgaef","bbddca","hgcgdg","ahhggc","cadbgh"],"q":["cgadehghhgdg","bhaahfgadgec","dfahbghgfdgf"],"g":"1100001","s":"112012022222222221110000111110000100"},{"k":6,"l":["bHDDec","ebEaGa","cfHhHh","gEEGab","fEDDBb","agCgEg","dDDGBa"],"q":["cgdeecaaadff","cggeecacccca","gegdaafcddfh"],"g":"0010000","u":[0,0,0,0,0,2,0],"s":"220201021001010102020021012222121111"},{"k":6,"l":["bgEEee","eGDFCe","cbeCGg","gDGGfd","aAAbEf","dBBbBe"],"q":["eBDBAcbbCF","bFDGaGCBbb","gFgaBGEBeb"],"g":"001000","u":[0,0,0,0,0,1],"x":[[[0,5],[1,5],[2,5]],[[0,6],[1,6]]],"s":"212022111210000021202121100","h":1},{"k":6,"l":["fEGeFf","bDeCEb","aAfFfd","eAGAff","cAaEFc","gAeaDf"],"q":["ffbebdfeef","ecbcdaabgf","fafcgfaegd"],"g":"100011","u":[0,0,0,0,1,0],"s":"111111112112222222202000000000"},{"k":7,"l":["bcbaacd","gceegga","cgcccgg","ebcbdgg","ffeaacc","cfebbee","decgege"],"q":["efFdCeaGGCCbGc","edGGgeEeCgcFgG","ecdeeagGeDcFce"],"g":"1001100","s":"122112211222111112111100002220002200002000"},{"k":6,"l":["aaghCc","haHGGg","fhaaHh","eAAdHg","chfHCa","dCAeEa"],"q":["faAhBAfAgbab","dAAHabdAfaAe","deABAfhBeadC"],"u":[0,1,0,0,0,0],"s":"011102002120000002002212212121122111"},{"k":7,"l":["daggghf","cgaaeee","gddggeb","bghggda","agdaaaf","hahafff","eaaadaa"],"q":["hcagbahggac","hbegcchhhhg","hggabaechd","bhggbffcag"],"x":[[[1,9],[2,9]],[[0,8],[1,8]]],"s":"0220232230202033311330223133001111100011"},{"k":5,"l":["gggfd","dfafh","hdeda","ffffa","bbcah","aceeb"],"q":["fGfBfDha","fcCaFACh","efccGac","cFfBeAC"],"u":[1,0,0,0,0,0],"s":"311113111331003202020200203322"},{"k":6,"l":["bCbbBb","cbeGAc","acBgGa","geEFBb","dBbBfb","fEBbBg"],"q":["ggeadbbfdcee","abbggdefdgee","bgdebbabcgfe"],"u":[0,0,0,2,0,0],"s":"101210111202222101122010201001000222"},{"k":5,"l":["fcddg","cfecc","dgggg","gdagb","baaaa","adbdg"],"q":["dgeedggfdcgfdcb","aaaefggacegcccb"],"g":"011000","s":"001000000000000011111111111111"},{"k":6,"l":["baacff","hhbbdd","dfacdd","adgdha","fgaeeb","ghhegc","cacecf"],"q":["eecgdhccaadcdfdbbe","ecceccacaeecgdacce"],"u":[0,0,1,0,0,0,0],"s":"111110001000010011111100100000110011"},{"k":5,"l":["ahDDd","bfddb","fGFGd","dDGgf","gdADd","efDHh"],"q":["abbggdfccd","abeeehffhf","afgggcedcc"],"g":"110100","s":"002222220011022221111011010100"},{"k":6,"l":["ecdfah","hdbbeb","bhddha","abahcc","cbebdd","fhbegc","geebeh"],"q":["acchaechfbcfgfecba","ahafeeghbhgcaecaag"],"g":"0001100","x":[[[0,17],[1,17]]],"s":"00000000000000110001111111111111110","h":1},{"k":6,"l":["hHDBbd","ffCGGc","cFfeAd","gehHff","bEbcAb","ebEFGe"],"q":["eghefFgGga","gehgDEAgcD","fFEadGFcaE"],"g":"100001","s":"101111211111000222220220000220"},{"k":6,"l":["aDaCad","gaaEeg","dAAbBb","baDGGb","eAAaGa","fAAbcf","caDBBh"],"q":["hbbdecfgfeaaaccabg","hbggaahffehghgaaag"],"g":"0001011","s":"111011111111111101000000001100000000"},{"k":6,"l":["bbehcb","abdbae","egbgga","hebbff","chbbbb","fceeah","aaaaaf"],"q":["cHAAaHFhDg","cdaAHdfHAH","aDAHDgaHGC"],"g":"0010001","s":"202121220222220110011100100110"},{"k":7,"l":["aBAAAda","cAFeBCh","ddDFcGd","hCahEeb","faHAaDc","edDCHGe"],"q":["cdBaDAgEcGd","gcBgdCcFgdH","gCFCAHAFGC","gbEGGfdBGg"],"x":[[[1,2],[2,2]]],"s":"00000021023313322200222333320303211111111"},{"k":5,"l":["efgff","faded","aacgc","fffaa","daffc","hgacc","cccff"],"q":["hgdecfh","afgbeb","bhadcf","fhabbe"],"g":"0001100","x":[[[2,0],[3,0]]],"s":"003003120001111213222333"},{"k":6,"l":["dbddgf","fbgccb","gbedda","bbffbd","cfbefd","aebaab"],"q":["bcbagaaba","eddbdbabc","eaabdbbbd","ggabbebbc"],"g":"100000","u":[0,0,0,0,1,0],"x":[[[1,1],[2,1],[3,1]],[[1,4],[2,4]]],"s":"003121313331232233000200002112211"},{"k":5,"l":["cecca","aaeea","eaabg","dcgga","gcaaa","bggac"],"q":["cgaeadadgc","agacffaffd","aacbbgfdab"],"g":"101000","x":[[[1,1],[2,1]]],"s":"21122122012221210111001000000"},{"k":6,"l":["bGGAAa","fghcCe","hGbBgf","ghHFeb","aghGEa","cbgDAa"],"q":["hehhfahada","dechbcdhgg","fdecghdfaa"],"s":"200000012211212021201011112022"},{"k":5,"l":["cEDGh","fdFBc","dHHBc","abBDa","eCECe","eEcdc","gEEbb"],"q":["hGCgEDBEcc","hbCDdDBcaf","bcfDaCFCag"],"u":[0,0,2,0,0,0,0],"s":"000001110100002221112112122222"},{"k":5,"l":["dgaae","efddd","bgbba","abbdb","bbdbb","fbfbg"],"q":["cddGegDgC","cABGgcfb","gEDGcfEB"],"g":"000010","x":[[[0,6],[1,6],[2,6]],[[0,4],[1,4]]],"s":"2222201102001110122010","h":1},{"k":6,"l":["cGCbGc","baFGAd","aBBbCd","dBCcFa","eGCBEe","gEAgCg"],"q":["fbebcafeed","degbcggfdb","gbgceeefec"],"g":"010010","s":"210210201111111010002020022222"},{"k":6,"l":["eeedde","fbffbb","deddeg","afdabe","ggdadg","geeada"],"q":["cegddbDgcccdGGc","eedDfbdDCadGggf"],"s":"111110000000010001000011111111"},{"k":6,"l":["eGCgEf","beGDBb","fFCcGg","dDDCCf","gBbFFc","cEEEGc"],"q":["faeddcafa","daecdafgg","degfdffed","geebgccad"],"g":"010010","u":[1,0,0,0,0,0],"s":"123121213313311333113000000000222222"},{"k":6,"l":["efheah","gbhhea","bggaaa","fbffgg","heghgg","abgggh","dbggag"],"q":["dedaggchagfchhchgg","deggcadccgfadhbgga"],"g":"0000010","u":[0,0,0,2,0,0,0],"x":[[[0,12],[1,12]]],"s":"11110000000011010110101110011100011"},{"k":5,"l":["acfba","gAAAa","bFgdd","cAaFf","eADDb","gcgca"],"q":["ffgdgdfbgf","ccgcgedbed","fcecfecgdd"],"u":[0,1,0,0,0,0],"x":[[[0,7],[1,7]]],"s":"11111100001002002212001222222"},{"k":6,"l":["adBbab","dEAADg","hgBfaa","eaGgGb","begaBg","cHEHch"],"q":["egceBbdFhA","fdCAbgffBA","gGchBgDFcA"],"s":"022220001111022222200110001111"},{"k":5,"l":["ggecb","deeee","eggbe","hdggf","ceebb","begbf"],"q":["fbCabAfG","cBFDHBah","hbBgBBa","bHACddG"],"x":[[[0,4],[1,4],[2,4]],[[0,5],[1,5],[2,5]]],"s":"12203300122110210210313333"},{"k":6,"l":["gFhdDe","bCgCec","eGdaAe","fEHggh","dfGBgh","hfhHGg","hheGFf"],"q":["hcbgfhefgaeeffcedb","gcggaahbggebffaegd"],"g":"0000010","s":"100000010110110011111111100110001000"},{"k":6,"l":["gAeeCc","bHcCCg","ebGBDf","hBGBeg","cgbdBf","abhHgb"],"q":["cedcggebffhf","ggcchgggdgag","ggccbdbafada"],"g":"000100","x":[[[0,3],[1,3]],[[0,9],[1,9],[2,9]]],"s":"212200022121101010002211120110202"},{"k":6,"l":["bbgfef","cebeaf","abefeb","fccfed","ebabcf","geeaaa"],"q":["fgdaeabcdg","baaegbbfdb","fgfaaecddf"],"g":"100000","s":"202202002002222200001111111111","h":1},{"k":6,"l":["dddbbe","cgbehf","edaaaa","ghafed","hddbee","ahegfg","fggaaa"],"q":["dbeefcccfchacdfdce","fdacdfcffcacbhefec"],"g":"0011100","s":"111111100011111111000110000001000000"},{"k":6,"l":["fbBhAa","bFdbBc","eFBeAe","ccCCAc","hGebEg","gBhCfb"],"q":["efeehfefd","dcbgfcdhc","fceebagdc","fffehadbg"],"s":"223220201212231211111133330303030000"},{"k":7,"l":["gffaefb","agebgcf","ebbgfdf","fgeagga","bbffbbg","cabaddf"],"q":["fGGgCgBbbCg","faGcbFDggDb","gbDCBGcbEB","dBGGfebbeg"],"g":"001001","u":[0,0,0,1,0,0],"s":"322303320203111110110132131102330032200022"},{"k":6,"l":["cbghcd","dddbbb","eeaheh","fddcba","adddfa","gdeafa"],"q":["hDDAAGGFad","ehgbFdCcCf","aHadDGeADd"],"u":[0,0,1,0,0,0],"s":"212220111111112002102000202200"},{"k":6,"l":["cdcCDd","gGFeBd","bBBGCf","fGGGdd","dEcfAa","aCfeac"],"q":["cCEffaAfbd","dEAADaDfDA","ceFfAAcCBF"],"g":"100100","s":"212222210002221111120000001101"},{"k":6,"l":["cCgGCa","dCCCbc","bDAAbb","adADFe","eGBAbb","fbEeGe"],"q":["aBBbFaBdE","aABBFabbF","bacBCBCBg","bdcfGBBBC"],"g":"100000","s":"312300001120020003332211132211233132"},{"k":6,"l":["gbbhcc","hceegc","ehghah","bdaabg","cchbef","dgggbc"],"q":["fgfhcbdgchdb","hefhchbfghga","fbagcbbadced"],"u":[0,0,0,0,0,1],"s":"111122000222011000111122022022002011"},{"k":5,"l":["bgeeh","fbbgb","habah","ehabb","ahhfa","cefag","gcaaa"],"q":["dahfaacdaabahfd","bahbdaaghcdcaae"],"g":"1101000","x":[[[0,14],[1,14]],[[0,12],[1,12]]],"s":"1111111100011011000000001100"},{"k":7,"l":["ffFfabb","eAGGcdd","hbGAAcf","bGDhadh","aEfDAGh","dFEEDga"],"q":["aebhghaca","afaaaeaha","ffcaafcaf","effbaccb"],"u":[0,0,0,0,2,0],"x":[[[0,0],[1,0]]],"s":"0121001300003111103233331022322222"},{"k":5,"l":["edadg","cfdaa","fcfcg","bcedg","acecg","dbcea"],"q":["adEgFAEGdb","acefGbEacG","dEEGBagdcd"],"g":"010110","x":[[[1,1],[2,1]]],"s":"12121212000200001110110221022","h":1},{"k":6,"l":["eEeEcc","cDDCdd","bceBEg","gCGgBb","aCfFbf","fbFGab"],"q":["bDBFHehEBaeE","cBBhCefaffDC","ecgChhfaFfAH"],"x":[[[0,8],[1,8]]],"s":"10202022000222220101111222111110100"},{"k":6,"l":["ceedah","accach","gdfggf","fccbcc","effdgd","dggacd"],"q":["bdEhDceHhHhHaHD","bFHDcbBDhCbHDaE"],"g":"010011","s":"111111111010001101010100000000"},{"k":6,"l":["aDFfGd","dFFGff","eHGeGg","gaAAEg","hggCca","caAdHa","bAggAb"],"q":["heeeebfedd","bbfcebhfea","ccfefhgfae"],"u":[2,0,0,0,0,0,0],"s":"000022111212112212221102100000"},{"k":6,"l":["bdacaa","edadff","ccdfce","gagegb","dgccad","accggf","abaecd"],"q":["acddedadcd","bebbabbdbb","bcbddfdfdd"],"g":"0010000","u":[0,0,0,0,0,0,2],"s":"211102221102220220110021011000"},{"k":6,"l":["bcCGEe","fFfeEa","eFFBfd","cFFDfe","efFEFf","gEfffa"],"q":["caffbdgabb","bdcggffgee","afacfdffde"],"u":[0,0,0,0,0,2],"x":[[[1,8],[2,8]]],"s":"10001200100000211222212211121"},{"k":6,"l":["daddfa","gddbcb","bgddfg","ddggdb","cbbggg","accbde"],"q":["ebeACAdgfdbFgDe","dEDdAGcfFGbBbeD"],"g":"100001","s":"111110000000111100000110110011"},{"k":6,"l":["bGeacf","eEfFHh","aEegAd","dDFAGe","gBbFCc","abBabb","fEafeg"],"q":["gbcafacebbhf","dahafeaaehaa","bdfaadbaehcf"],"x":[[[0,1],[1,1]]],"s":"12222201102021122202100002110010111"},{"k":6,"l":["ccgaeg","ddbbgg","ggggga","aggccg","egccff","feebgg"],"q":["dggagggggf","dagbgaggbd","gebfdgegfg"],"g":"100101","s":"112021122211111102222200000000"},{"k":6,"l":["hghhdg","gggegf","fceebf","efedgf","cdfeee","bcefbc"],"q":["aghbfdhfaf","acedgdgcab","ghefgaeafb"],"s":"222220202000001211111122001011"},{"k":5,"l":["cAFAc","edCDe","gCbAa","aCCFd","dGedf","ccaAd"],"q":["fAAfaFBaad","fFAFbcDGAD","fEacGbDgEB"],"u":[0,1,0,0,0,0],"s":"000002112121200202002212111211","h":1},{"k":6,"l":["aCeFcf","cBEcEb","edGFAb","bBCFFf","fdCCFf","dFcfaa"],"q":["dadgffcbddcd","fagdffgbddfg","fcgbbbbeebcd"],"g":"101100","s":"000121011111121122201120220020000222"},{"k":6,"l":["deaafe","bdeebc","ceddgg","gdbhfd","fdhfdf","afffbc"],"q":["hFCBfFFFH","cdcfDFHgG","cBcFaEFGD","ccChAFadC"],"u":[0,2,0,0,0,0],"x":[[[2,4],[3,4]]],"s":"20033223030122222001213310100111133"},{"k":6,"l":["aCaDDd","cAEAAa","bCdAFc","gbffFd","edaAea","aaCCCc"],"q":["dAgbecfbGAccgDafGG","dabeeCbAccccdcCDdA"],"g":"101000","s":"111111010000101000010100000110011111"},{"k":6,"l":["bdcgDb","fBHHda","gGDdFb","chHdbe","eCbcDe","dfCBCe"],"q":["dABdCaBGFH","caFCbaCeCF","abgDbGHECD"],"g":"010000","s":"000102222020101002012122211111"},{"k":6,"l":["gbeeee","afeffg","cgaaaa","fbdgea","daadbb","eggdeg"],"q":["aggaabcfee","cecegegcee","gdfeecbaed"],"u":[0,2,0,0,0,0],"s":"110000100022200222220221111111"},{"k":6,"l":["aggdab","bccgeb","dabffc","cdgadd","gbbcgc","egdddd"],"q":["gdefeabebgbe","fgbbbdbdabef","ggbeebfebbee"],"g":"001010","s":"222212222222111110020011111100000000"},{"k":6,"l":["ebbbbe","adbdff","cfffbd","gcebdb","bgaddg","dabbba"],"q":["cdhDABdEdc","cbHBadeBgc","gheHbBFhgh"],"s":"211001110001012022000121222221"},{"k":6,"l":["gbgacc","eeccdg","fghccg","hccbbb","bbbbga","cgcfah"],"q":["gGdgCGaFheGdbhgBgd","eaGGdfGCHdEBaGFBef"],"s":"100000100100111011111111111001000000"},{"k":6,"l":["hHdEDe","befEGe","dBFddh","cHDdbf","ebbBeb","fDdaaa"],"q":["dcbagddea","gcgggcbde","fadfbcced","bdhebdhed"],"g":"000110","s":"030233101211100112202133220003322133"},{"k":6,"l":["beeedd","ccccca","ggbggg","fbfbae","egaafe","dggbeg"],"q":["bgdfgbebf","gdeggbdad","dfgebcdeg","ddbgdbaeg"],"g":"011000","s":"112102000000330033333322222232111111","h":1},{"k":6,"l":["aahdhg","bhfhcd","gheech","hfbcdf","dbbaea","fagbch","ccegbb"],"q":["gggdccbhabecgfd","fchcgghhgcebbgb"],"g":"1010100","s":"000000000100000101111111111111"},{"k":6,"l":["haaafe","eeheef","bhegeh","dhdceh","fdeddf","ahebbd"],"q":["ehddcegcfegc","ecdecehgfgab","hhdbgehdbeda"],"s":"010001011110000222221111112222220020"},{"k":6,"l":["cheabg","gbefga","hbcbcg","baabaa","fggcad","aaebbb","ebhbcb"],"q":["hfbdfbfacb","edhdcdbccb","hdafccaceb"],"g":"1000000","x":[[[0,3],[1,3]],[[0,7],[1,7],[2,7]]],"s":"122102010212000111222220011"},{"k":6,"l":["hhhace","fdcffe","bhheae","ecgfhe","gbeebd","afehhh"],"q":["hdcgeebd","gaeagfhb","behaege","ddceece"],"s":"122133321210111103200320330200"},{"k":5,"l":["fedha","bbadc","gdhhh","hedbb","cgagd","ddehd"],"q":["ebffhafeba","deghcgbbbe","dfeccheheb"],"g":"011000","u":[0,0,0,1,0,0],"s":"122121110121222200010100002120"},{"k":6,"l":["daadaa","gdaaaa","afbaea","eagfdd","bdbgag","aegbaa"],"q":["aebcafeaacdddgbbbc","fbbaacaacbcbddefdf"],"g":"011000","s":"001111111111100110001111100000000000"},{"k":6,"l":["bcbbfb","hbadcd","gbcgdd","fbbgbb","edhhee","dbfbbd"],"q":["fbEDBBBEhGgB","bDAhfAbDaDbF","bcBHeACcgBDA"],"g":"010000","s":"101000222000202020020221112112211111"},{"k":6,"l":["ahfaae","hhacef","dgahhh","eheegg","fhaaee","baedda","cehcdd"],"q":["fhddddbgedgg","fahbdddceaad","ddbchddebcbf"],"g":"0000010","s":"222001022112122222210001110110110000"},{"k":6,"l":["cDeGGc","ffFGGd","dBGeGh","gdDadb","egHAab","hcCgEd","aCEBAf"],"q":["bHHEAgcHgE","bADAeEdfAD","eFeDEAgAAD"],"g":"0001101","s":"000220010200012120221111122121"},{"k":6,"l":["gggaee","eeeccd","ffddea","bfaccc","aeceec","dbdddb"],"q":["bfbabbeceg","dfbgbecbfd","bgdabccdcd"],"g":"110000","x":[[[1,3],[2,3]],[[1,9],[2,9]]],"s":"0220200000111211211100202221","h":1},{"k":6,"l":["eeaehg","aehheb","beedab","heeedh","cbhbfe","dcbeea"],"q":["afdaggehhhagechghf","edfacaaafcdecaefhg"],"u":[0,0,0,0,0,1],"s":"010000000111111101111011101100100000"},{"k":6,"l":["adeeec","fhdacg","cgbbdf","bchcbc","eecehc","hgggcg","gcccfe"],"q":["cccDEgGDC","dchEEAgAf","cchFcgCeE","gBCcFAACB"],"s":"331111132302211101233022333000220020"},{"k":6,"l":["dHAaBg","eGChbb","bBCHbb","cADGfg","agCCBh","hBGHhh"],"q":["fEagEHgFf","dDGeHAfaG","hGBAHcGBb","aADEFEAda"],"g":"000110","u":[0,0,0,2,0,0],"s":"331331113333001200020000211311222222"},{"k":6,"l":["eGBaCc","gggfGh","bHHfGc","cBGBcc","febaeb","aGbAEe"],"q":["edbdbhgbg","gadgahgbf","dbbhbbggg","bbdgbfdgf"],"x":[[[0,2],[1,2],[2,2]],[[1,5],[2,5],[3,5]]],"s":"33110022121123330120011130303202"},{"k":6,"l":["ffeEcg","ggBGGe","eegeBf","dCBBbd","bEEbbb","cEEBba"],"q":["afcgabaefegeecd","gggeagadfdedeec"],"g":"100011","x":[[[0,12],[1,12]]],"s":"10100101101000100001111111001"},{"k":6,"l":["aafaaa","dggfgg","gaccbc","edabba","fagafg","cdcdef"],"q":["egaccgcecgaafgc","eacadbeacabdbag"],"g":"011100","s":"100000100101010000001111111111"},{"k":6,"l":["gecbgg","hhbbfg","bdfbbb","fbbfff","aggbdd","egcdda"],"q":["gcbbeheehgdbebahee","cbbehegageabagcceb"],"s":"011111111000000111000000001001101111"},{"k":6,"l":["ebGChg","hbEFca","fgFagg","dEFfhf","aDbbBf","gDadhf"],"q":["aeGFccFgC","heefcFgfe","heeafFdEB","fdEgFFGEg"],"g":"010001","x":[[[1,4],[2,4]],[[1,6],[2,6],[3,6]]],"s":"121120221133213333111223300000000"},{"k":5,"l":["edGBe","ggagg","dDFEg","aeFEf","beggf","fgggg"],"q":["dfGBFFCGbE","fgGcBecGfg","cACeeDgaAg"],"g":"110100","s":"100001212000001122112022112122"},{"k":6,"l":["aEAhaa","eEECDg","gGGGHa","fafFfe","dEEeAc","hbbbcg"],"q":["gEeCgHGFa","bbCCdahDE","gdcaCGhaf","gBcDcCCEA"],"g":"010100","u":[0,0,0,2,0,0],"s":"222200220300020101302211111313333133","h":1},{"k":6,"l":["fgcaee","bgfbab","eefccc","agaaba","caaace","gcggbb"],"q":["bggbggadfb","dbdeccdffa","cgdgcadbbc"],"g":"110000","u":[0,0,2,0,0,0],"s":"011001100000001222222222211111"},{"k":5,"l":["cFgFf","fdCad","bBDFg","gaCEa","agGBa","hCCFh","eFcBh"],"q":["abgfehcahg","gdbfcagcea","bfbegdcbba"],"g":"1100000","x":[[[1,3],[2,3]]],"s":"01021122211220122200200000111"},{"k":6,"l":["cdhhbc","dcebbf","ehebah","hdhfca","acchab","gcadce","fffhhh"],"q":["dCAEdCHCEC","dCFdDggcCd","gDcDbgGCch"],"g":"1100010","s":"010010012000001222211121112222"},{"k":6,"l":["caggfa","afgaeg","ggefca","caggcc","fcfdac","eacfag"],"q":["cffeacfagdeb","efgdbcdgebbb","efeacfeddbee"],"u":[0,1,0,0,0,0],"s":"110011020210011102020100121222022122"},{"k":6,"l":["ecfegg","gadffc","fdeebb","agggfc","daaeee","cgeeeb","bcfcgc"],"q":["ceebeacfgg","cafcdffbge","eegfdcfeed"],"g":"0100010","u":[0,0,0,1,0,0,0],"s":"211122200100221102110020022011"},{"k":6,"l":["fAaCfe","aFFBCc","cggFfe","gFCFAc","dggGDc","bCeEBg"],"q":["gDGgcDGBFF","dfafFfGBdF","bFCcFfEeAC"],"g":"000111","x":[[[1,3],[2,3]]],"s":"22110012222222201100000100111"},{"k":6,"l":["aaacDc","eAhBDb","dCFhHe","ghGfDa","fGgaCb","bCBbFc","cBBACa"],"q":["cfabaehccacbhdc","cfaggedccbbeecc"],"g":"0000100","u":[0,0,0,0,0,2,0],"x":[[[0,0],[1,0]],[[0,4],[1,4]]],"s":"1111000011101011011100000100"},{"k":6,"l":["aABgaa","eEEdba","cGAADb","dfFFDe","hDGHBb","bDCBAb"],"q":["ffdchhcbdhba","gegfagabgagc","ddchdegggbdg"],"g":"001100","u":[0,0,0,0,1,0],"x":[[[0,3],[1,3]],[[1,5],[2,5]]],"s":"1012201021212201020222220110011100"},{"k":6,"l":["faddda","bachfe","eacheg","afbbbc","gdhhdf","ddhdbc"],"q":["bAbAbcDfeB","acBgADhgAG","bdBfaDEEAg"],"u":[0,0,1,0,0,0],"s":"100001222121001001101112202222"},{"k":6,"l":["aEabBa","cCCAbg","fGfGCd","dEEAAa","gBGDgg","eBhhge","hbGHdb"],"q":["baeggeacbeffbff","beagdheechdebaa"],"g":"0100100","u":[0,0,0,0,0,1,0],"s":"111110101111100000000011100010","h":1},{"k":6,"l":["ebeeaa","ceddge","febffd","deeeff","bfbebg","gfegcg"],"q":["ebGbaFDagCBE","egGGfebCbage","gFFeBDACbeFC"],"g":"000010","s":"222202221120122221100000000101011111"},{"k":6,"l":["cabbfa","affdeg","bebaae","facgcc","bbbaff","gaffbb"],"q":["eDgABAADb","fDBGBEaCB","dAAaAFFBA","eDBBAbCgF"],"g":"110000","s":"111112230300331021332011303000222223"},{"k":6,"l":["gdHdDd","dcdFFa","eEeHdd","bgeCHd","fahFfe","cBBEFf","aBdfad"],"q":["eHcagdaEgGbD","edaHeDfaCGbA","eFadDAfafceD"],"g":"0100000","u":[0,1,0,0,0,0,0],"s":"221112221111221111212022000020000000"},{"k":7,"l":["chhcagh","bhddbga","afcegae","hgheehe","ehhhhhh","ghhdcdb"],"q":["edeebfagfbchag","dhfefgeggeaheh","dfheggfbbchggc"],"g":"001000","s":"000121002222200011210202111221110101222001"},{"k":5,"l":["eecce","geedf","dbfbd","abgaa","faagd","ddfdd"],"q":["faebddacdf","ceaaddgeea","cebffdgdff"],"g":"001100","u":[0,0,0,2,0,0],"s":"122111110020202212200202100011"},{"k":6,"l":["eebdaa","cddbbf","babeaf","dcddcd","adbbae","gdgfgb"],"q":["ecaeaebdccfe","cecagdgeccfb","caeagbdabcfe"],"g":"100100","u":[0,0,0,1,0,0],"s":"212211221111022122000012121100200000"},{"k":6,"l":["gfhffc","bcchhb","chhfgg","ehddhe","aedbbb","gebcce","fgfcga"],"q":["hdfafcafg","hcdhbbbef","ghghbbgca","badcfgfcg"],"g":"0001000","s":"332221331131213033300000000222111122"},{"k":6,"l":["aGGChf","eAfehe","fGGDhd","hccBbh","gHDCae","eeHHhh","dEEdDd"],"q":["dfbbfagfhfcd","efceedfdbfhf","ffffafffabde"],"g":"1100000","x":[[[0,3],[1,3],[2,3]],[[1,4],[2,4]]],"s":"221211000212002222012200000111111"},{"k":6,"l":["cbffee","eacccg","fcbfeg","afefgc","hccaca","fcheea"],"q":["aFfHeHadD","ccbheEbdd","hGABGaAEf","dFaegABdf"],"g":"000001","s":"120010101012031133332223230013021322"},{"k":6,"l":["facbab","bbedbb","cbbbbb","ebeefb","gbeccd","bgggbg"],"q":["fbggdafaeg","gcggdafgbb","bcdbdafbbb"],"g":"101010","x":[[[0,3],[1,3]]],"s":"22102012222021010011001010212","h":1},{"k":5,"l":["bhDGf","gGGDd","dbBHh","hGABb","cDgCc","acChf"],"q":["gDDhgFhdBE","eAeBgaheDE","hfHGfbabdb"],"g":"010000","x":[[[0,0],[1,0],[2,0]],[[1,4],[2,4]]],"s":"002112212122222000001010011"},{"k":6,"l":["fhaddg","cffeff","babccc","dfggcb","gafeeh","hfbbda","afcfgg"],"q":["aAdFcAfBAa","hcCDFEEffF","cfCcheaHAf"],"g":"0010110","u":[1,0,0,0,0,0,0],"s":"211111121001202010210000022222"},{"k":6,"l":["ffedda","aaaabc","bacgbe","hahgdb","ebgchf","ceeehf"],"q":["bdebabaggb","bdfeaafeed","ehchbabegc"],"s":"122221222111112102112000000000"},{"k":6,"l":["cbacgc","dcccfc","ecdcgg","adgchd","hadaaa","fceach","ecaeee"],"q":["caefhghfab","cfegeeaebc","hefbbdccba"],"u":[0,2,0,0,0,0,0],"x":[[[0,0],[1,0],[2,0]]],"s":"2010112110220122120110200220"},{"k":6,"l":["gefffg","cccgbe","eeggcf","faaagf","dfggfd","aggggf"],"q":["bdeFBaCFAC","dBeffCfCcF","dBcBfFdfCC"],"g":"010100","s":"121111000110012102200010222222"},{"k":6,"l":["acccgg","cbgcaa","deegbc","fdcdaf","gbgfgd","bfbfbf"],"q":["fcbabbbegdefggf","egcfbbfgdefcacc"],"g":"000010","u":[0,0,0,1,0,0],"s":"000000010111111111111010100000"},{"k":6,"l":["aAEBDb","hgBHBe","dHHBFa","bBHBeh","cHBBBh","fcEDCd","ehEfhb"],"q":["gfegbegffdee","bffebfcffach","heafbgagbbdc"],"g":"0010001","u":[0,0,0,0,0,0,1],"x":[[[1,11],[2,11]]],"s":"21101111101111222222020000020022200"},{"k":6,"l":["adcabc","faaccb","gfgadd","becaba","dfbdba","addfgg","aabfaa"],"q":["fFbddACCfCfBEEgaCA","fgcdaeEdAfBFEcbdCB"],"g":"1100001","u":[2,0,0,0,0,0,0],"x":[[[0,3],[1,3]]],"s":"11000110011111111101110000000100100"},{"k":6,"l":["hhfahe","chbfbf","eegdah","fcfghh","abdega","bccffe","dghhhh"],"q":["fBFbBfHafFhD","dBfCFfHFaCHB","dbGHHeFHFbbG"],"g":"1000100","s":"020000222221022212212111000000111111"},{"k":6,"l":["ccdfdd","ffffgd","aaadef","bfcdde","ebaddd","dffeee"],"q":["ebfcddddebgggcedgg","dfadedbdbddeedfcda"],"u":[0,0,0,0,1,0],"s":"000111000011000000000001111111111111","h":1},{"k":6,"l":["fcafbb","bbbdga","dffafa","gffbbf","agacga","cgcggb","eggfec"],"q":["aCaGfCfCCfEC","dEAGcfBFEfdf","bEDGBFcbaDFA"],"g":"0010110","s":"012210021222222222000011000001111111"},{"k":6,"l":["cdgadf","acaegg","bfddcg","ggeggg","ccbggc","daccdc","egcggg"],"q":["gfdcgcgebdcg","bdccgcgefdfg","baegdgfcdbca"],"g":"1000010","x":[[[1,11],[2,11]]],"s":"22011121000110111110220000022220221"},{"k":6,"l":["gggggb","hbbbeb","bcfgbh","aacddh","fgahhh","eehhde","dagcbb"],"q":["eHEccfdeEe","hgGAEBEFDB","hBGcEHFgaF"],"g":"0010000","x":[[[0,0],[1,0]]],"s":"20200010001111111122222002220"},{"k":6,"l":["dedgdd","adddgd","gddfaa","egddfg","beedeg","gegddg","cbddcf"],"q":["bgceddge","cdebgddc","dbcdaba","ffeafee"],"g":"0011010","x":[[[2,2],[3,2]]],"s":"22303233220310312210011000111"},{"k":6,"l":["fffdgf","eeehhc","dfgbhh","bacbfc","cfffff","fdbfcc"],"q":["ccHCgefGAH","cAgcGAfBCF","daDEeFAbFd"],"g":"100000","u":[2,0,0,0,0,0],"s":"000202200200200222221111111111"},{"k":5,"l":["bBBBe","fgBDf","bFFFf","hfFgh","dbHAe","efHAe"],"q":["fbcgadcbh","fccgadda","fgcffebf"],"g":"001001","s":"2102000001111112221200022"},{"k":6,"l":["dcdfff","fegbgg","effaee","gefdfd","eedded","cdggbc","bdbeee"],"q":["ceacebcead","eeefaaeefd","eeefabeefd"],"g":"0001100","x":[[[0,0],[1,0],[2,0]]],"s":"0000200021220001112112211221"},{"k":7,"l":["ahgffhe","babbhgg","ghdddhf","dgfhaba","hgaahhg","cghhfee","eacdcca"],"q":["hefAGAHDG","gbHhDAHch","hBGGhhCCg","ebAhAeFA"],"u":[2,0,0,0,0,0,0],"s":"21211201033221131112222000000303333"},{"k":5,"l":["bacee","caaad","dafbe","cdccd","aadhf","gcaag"],"q":["bgagfcbec","cchgchfc","chccebfh"],"u":[0,0,1,0,0,0],"s":"2221120122211201101000000"},{"k":5,"l":["adggb","fafbg","ggcff","baabb","cggdg","ededg"],"q":["cfgfgdfcea","ddedgddgdd","gcfedgdffd"],"g":"101100","u":[0,0,0,1,0,0],"s":"000221111220120000002111122212","h":1},{"k":6,"l":["eacbfh","gbcfef","hhggcf","aegaff","fhfaeg","cegaee","daedfe"],"q":["daGBGfHaDAEeHAG","dFFBBgCGDaGAbEC"],"g":"0111000","s":"010011110101001100111101010000"},{"k":6,"l":["dbbeee","edcacc","ccdddd","fdcacc","aeeffa","bcbeaa","gcadee"],"q":["eegafdecefab","deegegegadeb","daefeeeeecga"],"g":"0001101","x":[[[1,1],[2,1]]],"s":"01211101120112221210000011002202202"},{"k":5,"l":["cfDEh","hCAcd","bcCEg","deCAe","dbdDd","eFFeb","gCHHd"],"q":["bGEABAGE","bbgfbeEe","bCaeeFD","beChECD"],"g":"0010000","u":[2,0,0,0,0,0,0],"x":[[[1,0],[2,0]]],"s":"13322222211110133010330130000"},{"k":6,"l":["efbFgh","hfccfe","aDbeAf","bDDCAa","chGGeb","fbHbhb"],"q":["agahfcbbae","dfcaaadgaf","adegbfbfbf"],"g":"100011","s":"200111222111110011200020022220"},{"k":5,"l":["bBBaf","hbhBh","dDDGb","fdDff","gbBDc","cHBbe"],"q":["eaaHBbFEd","eCacbCGd","eBaGBdgD"],"s":"1111111100200222022220000"},{"k":6,"l":["cBBGcd","aCAAcc","eeEbBf","bECbbc","gBCCEc","dEBBcf"],"q":["ddcegfebac","dgcegfbcfe","aacgcfdcee"],"g":"100000","u":[0,1,0,0,0,0],"s":"111211120202212212100020002010"},{"k":6,"l":["hdEBdd","ehEgba","afdCEd","bFDEhh","dHEDBe","ffHaFf"],"q":["ahedgdhhdeed","bahdghdhcdea","bggdddcgccce"],"u":[0,2,0,0,0,0],"s":"020101011010222222200000011111112222"},{"k":6,"l":["cbcdfa","fbgedg","hfdegg","ddccaf","aacceh","echhcb","bbecac"],"q":["gbchahgcc","hhahfcaaf","feacffffc","cchdhahfa"],"u":[0,0,0,0,2,0,0],"s":"223333312212023021200002313110130011"},{"k":6,"l":["bBDgac","dbDDDd","edbBHb","gDEdBb","fdDGDd","aBbgdb","cCGEDh"],"q":["hefHBDaaDbbG","hdahbbCaAeaF","eFFcAbcbaafA"],"g":"1000000","u":[0,0,0,0,1,0,0],"s":"211011000212020210212122222100000111"},{"k":6,"l":["ggbdbe","aadeab","badfce","effggg","cbccdd","ddaddc"],"q":["bAAfacFCbCBb","bDFDAFfGeAAE","dcaCbBCfFCff"],"g":"000100","u":[0,0,0,0,0,1],"s":"212221122220200002220011010101101011","h":1},{"k":6,"l":["hFeEac","eGGgGg","fHBADa","afefFe","deaBHh","ceAfEf"],"q":["cAFEAdehG","cEBBaafaa","dDCfaHEAA","aDcFbbAaf"],"g":"010010","x":[[[1,2],[2,2]]],"s":"10330312223311321121022000022100333"},{"k":6,"l":["daaaff","fffhcf","aaehec","cafcdd","ggccba","bbafbb"],"q":["gdEEadCACFCh","faeHAbhchdGg","fAAAfcAAcGeA"],"s":"101011111111121022000220022000022222"},{"k":6,"l":["fCCBgh","ccCCEf","bEEEEe","gCDAAa","efeBgg","abCAeh"],"q":["aGafbhCBeAEfFHaDdE","ceEdhhcAecEEaaddeg"],"g":"000010","u":[2,0,0,0,0,0],"s":"111001110000000000001010110011111111"},{"k":6,"l":["gCggAa","aFceBb","fEeFCf","bffBBa","dfCbbf","cDAFFf"],"q":["cBcFdfFGFD","cbcfCcaEbb","gBfDFgDEeC"],"g":"010110","x":[[[1,8],[2,8]]],"s":"10211112222022211112100000000"},{"k":5,"l":["fgCCg","ebDff","afdfe","ggDCf","cBcCf","dgEEf"],"q":["ceeebfeaagdggbd","bdeecfgaacddgcd"],"g":"000010","s":"011011110110111100010010010000"},{"k":5,"l":["egAcd","fcFfg","cgGgc","fccFf","adbBc","hEeEc"],"q":["feebeedd","aeecbehh","eeaffea","febchdh"],"g":"100101","s":"322000311000100223211333311212"},{"k":6,"l":["dfdbeg","eceeec","aefddf","ggfbde","beefea","geagbd"],"q":["bebgdeegegdg","bbbdceebfcab","abgdcdadecgg"],"u":[0,0,1,0,0,0],"s":"220122120222221220000101010000111111"},{"k":6,"l":["ffaahe","eedcae","afcbba","gfhhge","bafgae","dehfff","eefgaa"],"q":["accabaeadegc","abefeefhddea","acdgaebhfeae"],"x":[[[0,3],[1,3],[2,3]]],"s":"1021210021000111021110110020222222"},{"k":6,"l":["cfhadd","dddcbb","hafagf","gcfbbe","bcbbgg","agheff","faghab"],"q":["beffabcga","gchababbe","fgbbdbbge","feggafbah"],"g":"1101000","s":"323212012132231000022233003011311103"},{"k":6,"l":["gggbff","acacga","fbbgdd","daeaff","beeeaf","gaagag"],"q":["cggAgdCAdB","bAAAEBCadE","bbACGbaAbB"],"u":[0,1,0,0,0,0],"x":[[[0,1],[1,1]]],"s":"10110010110120202202210122212","h":1},{"k":6,"l":["dfebbe","bbfbef","fabbbd","gdeeef","efgegb","aadcbf"],"q":["eFEAFefcFBBg","dBbaDEggceeE","eabBBFeCcbEc"],"g":"011000","x":[[[0,5],[1,5]]],"s":"10111120200001010010001222222222211"},{"k":7,"l":["caacgaa","afabfgh","facaffg","gcafdhf","hbaeeeb","efffccc"],"q":["fChdDCcbCEBf","faGAAECdbEfA","hhdGCcbdhGD"],"s":"20002220002222212112100100101011111"},{"k":5,"l":["hCGbc","cCaBc","eABAc","gDDGh","fEEEe","dGGgg"],"q":["chcdfgbcac","cdfhfcbdah","gdddgccfcd"],"g":"001000","s":"111112111001012200220202220200"},{"k":6,"l":["dDdCGb","bEbBDb","hdbeFe","fbBBFg","cDCccd","edFabf","aCfAAd"],"q":["aFBfbEEGBBdB","hbBFDHgEEfFF","dBhHEhgeAgeE"],"u":[0,0,0,0,0,0,2],"s":"222222220101022111000211210001010011"},{"k":5,"l":["dfccc","ccaeb","bbbfb","ffccc","aeece","ggffa"],"q":["bagdbadcfe","aagffebedd","eageaebabf"],"g":"010001","u":[0,0,1,0,0,0],"s":"122210100000101011112212022022"},{"k":6,"l":["fbbfcd","ggbfbf","ecffhc","hebegc","bhbgdd","dffddh"],"q":["cEHfdDGCEBEaBBDdbA","fDaEaeGEfBeEhFDAae"],"g":"001000","s":"110000000000001111111011111101010100"},{"k":6,"l":["bacccc","cacfcc","aeedca","cacccc","ddccea","gabdaf"],"q":["bhHFdAGbfAGb","hHaCFCBAfGcC","hHceDEGcEccg"],"g":"100110","u":[0,0,0,0,0,1],"s":"012111200022122202221111010002210010"},{"k":6,"l":["bfcefa","abfFAc","edGCCc","ddgCCa","cBCFCc","fCeEaf"],"q":["gcAAAEbFGC","gcAaDFCcBD","gafaEBfdFC"],"g":"000110","u":[0,0,1,0,0,0],"s":"000011222000000221122111121122"},{"k":6,"l":["ceabbb","dcdbbb","bahcca","adbhag","fbbbfb","ebfeee"],"q":["cegebafaecah","beagdfbaagge","bhebafddhegh"],"u":[0,0,0,0,2,0],"s":"210221212210001122011222211110000000"},{"k":6,"l":["cdghae","accagb","hhhgge","ebbdcc","bddadd","fhgebe"],"q":["hbBHAaEGhBba","hGAfHgGbaHGG","aCFFbHAFBAGF"],"u":[0,0,0,1,0,0],"x":[[[0,6],[1,6],[2,6]]],"s":"0000102212221111021021200221210101","h":1},{"k":6,"l":["dCCced","aaEDfe","edgGBa","ffeCGe","aEeaAe","cEEDDe"],"q":["dgfagbafe","beddaecga","bagdgbfeg","begegddag"],"g":"000110","s":"111112322111122200202002333300003333"},{"k":6,"l":["hHdbHa","cCBBFe","ecbBGb","ggGfBb","bCAABb","dHGbHf"],"q":["bBHDHCCCe","bCfBdehCh","fBAhCcCDH","fGADaEebH"],"s":"101222222333333301010101313201200120"},{"k":6,"l":["cHAche","hGBFed","aAEgac","fAHhed","eahbAc","dcAECe"],"q":["aHaeAdaBFGAa","aeFdHfahdGEA","afHBhEbHGgeB"],"x":[[[1,9],[2,9]]],"s":"00222221011100011000110012220221221"},{"k":5,"l":["ccehe","acbdc","hcgaf","ghgce","ecgdb","baffc"],"q":["aGegCCGdaB","dGFCCcACGd","aHFACBgaAh"],"x":[[[1,3],[2,3]],[[0,1],[1,1]]],"s":"1020021211120022100020021121"},{"k":6,"l":["ffecag","gdebbd","bdbaad","ddbcdd","dbbbbb","adbbee"],"q":["bcdddddgddbd","bgcddeadbegd","bgcffcafdbfd"],"s":"201101000010202111122121202201212020"},{"k":6,"l":["cEAcce","fccfBb","dbEGCc","gDGBac","aCcgEc","bbBdGb"],"q":["bBCFfcfCgCccDEa","bbCCecfcAcDcdAC"],"g":"001000","s":"111011111000000100011101001100"},{"k":6,"l":["ehhahe","abddea","gaeech","heeeaf","fehhhd","bggeag","cgebaa"],"q":["aHcHBefF","bFEfEdEh","aeBaeca","cdgCEdh"],"g":"0001100","u":[0,0,1,0,0,0,0],"s":"202010323133130133021212012100"},{"k":6,"l":["haedcc","cbdgcc","dcdfhd","cccdhh","fbdddb","effaac","fhhdcd"],"q":["ccDDFcegdDGF","bDCGAEfGfbFa","fbDgcECefdCA"],"g":"1000100","s":"200201110221011111111000000022222222"},{"k":6,"l":["eGCFCd","ceCgHa","dBgcCc","hCGGGg","ceDdHc","gheEhc"],"q":["gCefbbCAa","gDfcACbGA","cCFCCbgFA","ccFCcCdHB"],"g":"100000","s":"322122233313210202200113130111000330"},{"k":5,"l":["fcaaa","acbbg","cadad","gfcee","eecgg","dgfcg"],"q":["fdcgdba","dadgcd","dgebcd","gcafba"],"g":"011010","u":[0,0,1,0,0,0],"s":"3020322200333002211111103","h":1},{"k":6,"l":["bffega","ageegg","ddbbge","ebgggf","gaeegg","geaabb"],"q":["dAFGCCCFcdAFFeFDag","aaFCECFeGGFGGAdFaE"],"g":"000010","u":[0,1,0,0,0,0],"s":"000000111011101011011011011111000000"},{"k":7,"l":["aegddaa","fceeefb","gfgggdf","cgaaaaf","dfaabaa","dddafaa"],"q":["aebfdbgbedfadf","dgcacagdfccfgg","abggbagedcdaff"],"s":"112212220000000000212222212111001101011212"},{"k":6,"l":["fGdeBd","eFFfGe","degGCa","aHFHhh","cDaGDf","hdDGBc","gHDAdf"],"q":["gedggcgfe","babegeadb","gggfgffce","edgefbgce"],"g":"0100010","s":"323313011221110110233123232322000000"},{"k":6,"l":["eehgbb","ddfhha","bhhbbb","geaach","hbhcbh","hhbbbb"],"q":["dchbhbaecfdf","hhhbgdagcfbh","cbbegaeffgdh"],"x":[[[1,1],[2,1]]],"s":"12112002110021112012000020012021122"},{"k":6,"l":["eEEAFd","fEfgBc","beADDe","ggCFGf","afCaEa","aaefae"],"q":["eebedafe","gbcagacf","fbcefbd","efeeade"],"g":"101000","x":[[[1,6],[2,6]],[[2,1],[3,1]]],"s":"1120111300001230022322131033"},{"k":5,"l":["bdffg","gadhb","aabfc","haeeg","ccffh","ehhaf"],"q":["dbecafeee","dbgcafaa","defgfaee"],"g":"000110","s":"2200000201102112101022112"},{"k":6,"l":["eeabdf","gddddd","ddchcc","cfhdhc","fdchhh","bccdhh"],"q":["gbdhhegc","gbfahagf","acacefg","heacebb"],"g":"000011","s":"000103213231021001101212223333"},{"k":6,"l":["aDDAaf","ccHaAa","hCfFAc","dCcBfg","gDBbBb","bDDHGd"],"q":["edcaceaea","ccagfecda","agdeaahad","hcheaadgf"],"g":"010001","s":"323223222211121301111000002310030333"},{"k":6,"l":["hHheFf","aHCChh","eAhEFf","gDgEDa","cFbAhe","bHHeGg","hhHCEe"],"q":["gHgDEDeh","beebDEbh","ceeEaEh","cAdBfHe"],"x":[[[0,0],[1,0],[2,0]]],"s":"1033330100131123023002121122"},{"k":6,"l":["eccefa","beebff","aadgga","caaaab","fbffeg","dbbbeg","bbbaea"],"q":["fCFDFeeFAb","aCAaeGDfAD","eAAFEaDgBc"],"g":"0000111","s":"111121111221210000000002022222","h":1}];
 
-/* ---------- Ton: Autogeräusche, einmal vorberechnet (Web Audio) ---------- */
-let AC=null,MASTER=null,BUF={},lastGo=0;
+/* ---------- Ton: eigens komponierte Musik und Geräusche (audio/, erzeugt mit werkzeug/ton) ---------- */
+const SPOTS={"go1":[0.0499,0.6],"go2":[0.7099,0.55],"go3":[1.3199,0.6],"slot":[1.9799,1.012],"chain":[3.0519,1.852],"land1":[4.9638,0.13],"land2":[5.1538,0.12],"clear":[5.3338,1.442],"pop":[6.8358,0.1],"coin":[6.9958,1.522],"nope":[8.5778,0.48],"jam":[9.1178,1.01],"fail":[10.1878,2.762],"win":[13.0098,3.692],"buy":[16.7617,2.112],"whoosh":[18.9337,0.52],"gate":[19.5137,0.38],"crane":[19.9537,0.94],"siren":[20.9537,1.33],"jingle":[22.3437,2.672],"fire":[25.0756,0.96],"tick":[26.0956,0.09],"peg":[26.2456,0.09],"ding":[26.3956,2.312],"boom":[28.7676,0.9],"h_std":[29.7276,0.42],"h_bike":[30.2076,2.24],"h_truck":[32.5076,0.92],"h_duck":[33.4876,0.6],"h_melody":[34.1476,1.07],"a_wiese":[35.2776,3.2],"a_strand":[38.5376,3.2],"a_winter":[41.7976,4.106],"a_wueste":[45.9633,3.2],"a_nacht":[49.2233,3.2]};
+const SONG_LEN={"wiese":54.08451,"strand":60.0,"winter":65.08474,"wueste":73.84615,"nacht":71.11111};
+let AC=null,MASTER=null,SFXBUF=null,sfxOff=0,MUS=null,musOn=true,musWorld='',musReq=0,lastGo=0;
+const RAW={}; // geladene Dateien, dekodierte Puffer überleben das Schließen des Audio-Kontexts
+try{musOn=localStorage.getItem('honkaloop-mus')!=='0'}catch(e){}
+const fetchAudio=n=>RAW[n]||(RAW[n]=fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{delete RAW[n];throw e}));
+const decode=(ac,buf)=>new Promise((ok,no)=>{const p=ac.decodeAudioData(buf.slice(0),ok,no);if(p&&p.catch)p.catch(no)});
+fetchAudio('sfx').catch(()=>{});
 function au(){
   if(!AC){
     try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-    MASTER=AC.createGain();MASTER.gain.value=.9;
-    const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;
+    MASTER=AC.createGain();MASTER.gain.value=.95;
+    const comp=AC.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.16;
     MASTER.connect(comp);comp.connect(AC.destination);
-    try{buildSounds()}catch(e){}
-    setTimeout(musUpdate,50);
+    if(!SFXBUF)fetchAudio('sfx').then(b=>AC&&decode(AC,b)).then(b=>{if(!b)return;SFXBUF=b;const d=b.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.35)i++;sfxOff=i/b.sampleRate}).catch(()=>{}); // Startmarke gleicht den MP3-Vorlauf aus
+    musUpdate();
   }
   if(AC.state==='suspended')AC.resume().catch(()=>{});
 }
-// Motor als Folge von Zündungen: jeder Takt ein kurzer, gedämpfter Druckstoß
-function renderEngine(dur,rpm,vol,miss){
-  const sr=AC.sampleRate,n=Math.floor(dur*sr),b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);
-  let ph=0,amp=1,l1=0,l2=0,l3=0,hp=0,fire=true,peak=0;
-  for(let i=0;i<n;i++){
-    const t=i/sr,r=rpm(t),f=r/60*2;
-    ph+=f/sr;
-    if(ph>=1){ph-=1;amp=.8+Math.random()*.4;fire=!(miss&&Math.random()<miss(t))}
-    const nz=Math.random()*2-1;
-    let x=fire?amp*Math.exp(-7*ph)*(Math.sin(2*PI*ph*1.5)*.75+nz*.35):nz*.02;
-    x+=Math.sin(2*PI*ph*.5)*.12;
-    const fc=260+r*.28,a=1-Math.exp(-2*PI*fc/sr);
-    l1+=a*(x-l1);l2+=a*(l1-l2);l3+=a*(l2-l3);
-    hp+=.004*(l3-hp);
-    const y=Math.tanh((l3-hp)*2.2)*vol(t);
-    d[i]=y;peak=Math.max(peak,Math.abs(y));
-  }
-  const k=.9/(peak||1);for(let i=0;i<n;i++)d[i]*=k;
-  return b;
+function play(n,v,rate,del){
+  if(!soundOn||!AC||!SFXBUF||!SPOTS[n])return;
+  const s=AC.createBufferSource(),g=AC.createGain(),[at,len]=SPOTS[n];s.buffer=SFXBUF;s.playbackRate.value=rate||1;g.gain.value=v??.5;
+  s.connect(g);g.connect(MASTER);s.start(AC.currentTime+(del||0),sfxOff+at-.001,len+.01);
 }
-function renderNoise(){const sr=AC.sampleRate,b=AC.createBuffer(1,sr*2,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
-function buildSounds(){
-  const sm=(a,b,t)=>a+(b-a)*(t*t*(3-2*t)),cl=v=>Math.max(0,Math.min(1,v));
-  // Losfahren: kurzes Gasgeben, dann fährt das Auto davon und wird leiser
-  BUF.go=renderEngine(2.4,t=>t<.32?sm(950,3300,cl(t/.32)):t<.7?sm(3300,2500,cl((t-.32)/.38)):2500+Math.sin(t*3)*60,
-    t=>Math.min(1,t/.04)*(t<.5?1:Math.exp(-(t-.5)*1.5)),null);
-  // Absterben: Drehzahl fällt, Aussetzer
-  BUF.stall=renderEngine(1.3,t=>sm(1300,260,cl(t/1.2)),t=>Math.min(1,t/.03)*(1-cl((t-1)/.3)),t=>cl(t*.7));
-  BUF.noise=renderNoise();
-}
-function play(buf,v,rate,del){
-  if(!soundOn||!AC||!buf)return;
-  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.playbackRate.value=rate||1;g.gain.value=v;
-  s.connect(g);g.connect(MASTER);s.start(AC.currentTime+(del||0));
-}
-function tone(f,d,type,v,f2,del){
-  if(!soundOn||!AC)return;
-  const t=AC.currentTime+(del||0),o=AC.createOscillator(),gn=AC.createGain();
-  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
-  gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v||.15,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
-  o.connect(gn);gn.connect(MASTER);o.start(t);o.stop(t+d+.05);
-}
-function noise(d,v,type,f,q,del,f2){
-  if(!soundOn||!AC||!BUF.noise)return;
-  const t=AC.currentTime+(del||0),src=AC.createBufferSource(),fl=AC.createBiquadFilter(),gn=AC.createGain();
-  src.buffer=BUF.noise;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;
-  gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
-  src.connect(fl);fl.connect(gn);gn.connect(MASTER);src.start(t,Math.random());src.stop(t+d+.05);
-}
-function horn2(t,f,d,v){const o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=1400;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d-.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(MASTER);o.start(t);o.stop(t+d+.02)}
-// Hupe: zwei Töne mit Obertönen, durch einen Trichter-Filter geformt
-function horn(t,d,v,fs){
-  const fl=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain();
-  fl.type='peaking';fl.frequency.value=1800;fl.Q.value=1.5;fl.gain.value=8;lp.type='lowpass';lp.frequency.value=3200;
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.setValueAtTime(v,t+d-.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  fl.connect(lp);lp.connect(g);g.connect(MASTER);
-  for(const f of fs||[440,554]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(fl);o.start(t);o.stop(t+d+.02)}
-}
-function bell(t){for(const [f,v,d] of[[2637,.07,.7],[3951,.035,.5],[5274,.018,.35],[6590,.01,.25]]){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+d+.02)}}
-function quack(t){const o=AC.createOscillator(),bp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(360,t+.17);bp.type='bandpass';bp.frequency.value=1000;bp.Q.value=2.5;lp.type='lowpass';lp.frequency.value=2400;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.19);o.connect(bp);bp.connect(lp);lp.connect(g);g.connect(MASTER);o.start(t);o.stop(t+.22)}
-function playHorn(id,del){
-  if(!soundOn||!AC)return;const t=AC.currentTime+(del||0);id=id||save.sel.horn;
-  if(id==='truck'){for(const f of[147,185,220])horn2(t,f,.6,.045)}
-  else if(id==='melody'){let tt=t;for(const [f,d] of[[392,.1],[392,.1],[392,.1],[523,.22],[659,.32]]){horn(tt,d*.88,.055,[f,f*1.26]);tt+=d}}
-  else if(id==='bike'){bell(t);bell(t+.16)}
-  else if(id==='duck'){quack(t);quack(t+.21)}
-  else horn(t,.2,.07);
-}
+const semi=n=>Math.pow(2,n/12),PENTA=[0,2,4,7,9,12,14,16,19];
+function playHorn(id,del,v){play('h_'+(id||save.sel.horn),v??.5,1,del)}
 const sfx={
-  go:()=>{const now=performance.now();const v=now-lastGo<350?.35:.55;lastGo=now;play(BUF.go,v,.92+Math.random()*.16)},
-  screech:()=>{noise(.14,.05,'bandpass',1900,14,0,1500)},
-  bump:()=>{tone(110,.2,'sine',.45,45);noise(.09,.22,'bandpass',700,1.5);noise(.05,.08,'highpass',2500,1,.02)},
+  go:()=>{const now=performance.now(),v=now-lastGo<350?.3:.5;lastGo=now;play('go'+(1+Math.floor(Math.random()*3)),v,.95+Math.random()*.12)},
   honk:()=>playHorn(null,.05),
-  out:()=>{noise(.45,.05,'bandpass',600,1.2,0,1600);tone(1568,.5,'sine',.045,0,.05);tone(2093,.6,'sine',.03,0,.12)},
-  win:()=>{[784,988,1175,1568].forEach((f,i)=>{tone(f,.55,'sine',.09,0,i*.11);tone(f*2,.3,'sine',.02,0,i*.11)});
-    playHorn(null,.65)},
-  fail:()=>{play(BUF.stall,.6);tone(330,.35,'sine',.06,0,.9);tone(262,.5,'sine',.06,0,1.15)}
+  slot:n=>play('slot',.5,semi(PENTA[Math.min(n-1,8)])),
+  combo:n=>play('chain',.45,semi(PENTA[Math.min(n-2,5)])),
+  clear:n=>play('clear',.6,semi([0,2,4,5,7][n%5])),
+  land:()=>{const n=performance.now();if(n-lastLand<45)return;lastLand=n;play(Math.random()<.5?'land1':'land2',.26,.9+Math.random()*.25)},
+  pop:()=>play('pop',.12,.85+Math.random()*.5),
+  show:()=>play('ding',.28,1.12),
+  ding:()=>play('ding',.45),
+  tick:()=>play('tick',.3,.96+Math.random()*.08),
+  peg:r=>play('peg',.22,r||1),
+  nope:()=>play('nope',.5),
+  coin:()=>play('coin',.26,.97+Math.random()*.06),
+  buy:()=>play('buy',.5),
+  boom:()=>play('boom',.34,.85+Math.random()*.35),
+  whoosh:()=>play('whoosh',.4),
+  gate:()=>play('gate',.42),
+  crane:()=>play('crane',.5),
+  siren:()=>play('siren',.32),
+  jingle:()=>play('jingle',.4),
+  firehorn:()=>play('fire',.38),
+  jam:()=>play('jam',.5),
+  win:()=>{duck(3.2);play('win',.62)},
+  fail:()=>{duck(2.8);play('fail',.6)}
 };
-
-
-Object.assign(sfx,{
-  nope:()=>{tone(196,.12,'triangle',.09,150);tone(147,.16,'triangle',.08,110,.09)},
-  slot:n=>{const f=[392,440,494,587,659,784,880,988][Math.min(n-1,7)];tone(f,.14,'triangle',.07);tone(f*2,.2,'sine',.03,0,.03)},
-  clear:n=>{const b=[0,2,4,5,7,9][n%6];[0,4,7,12,16].forEach((k,i)=>tone(523*Math.pow(2,(k+b)/12),.3,'sine',.075,0,i*.055));noise(.4,.05,'bandpass',900,1.2,0,3200)},
-  jam:()=>{if(soundOn&&AC){const t=AC.currentTime;horn(t,.28,.05,[392,494]);horn(t+.2,.35,.045,[330,415]);horn(t+.42,.5,.05,[440,554])}},
-  coin:()=>{tone(1976,.1,'sine',.05);tone(2637,.22,'sine',.045,0,.05)},
-  combo:n=>{const f=[523,659,784,988,1175,1397][Math.min(n-2,5)];tone(f,.16,'triangle',.09);tone(f*1.5,.28,'sine',.06,0,.07);tone(f*2,.3,'sine',.03,0,.14)},
-  land:()=>{const n=performance.now();if(n-lastLand<45)return;lastLand=n;tone(150+Math.random()*70,.09,'sine',.14,70)},
-  boom:()=>{tone(90,.35,'sine',.25,40);noise(.12,.12,'lowpass',1500,1);for(let i=0;i<6;i++)noise(.04,.035,'highpass',3500,1,.15+i*.06+Math.random()*.04)},
-  whoosh:()=>noise(.45,.07,'bandpass',350,1.2,0,2600),
-  gate:()=>{noise(.22,.035,'bandpass',900,6,0,1500);tone(1320,.08,'square',.015,0,.18)},
-  siren:()=>{for(let i=0;i<4;i++)tone(i%2?720:960,.22,'triangle',.05,i%2?960:720,i*.22)},
-  jingle:()=>[1047,1319,1568,1319,1047].forEach((f,i)=>tone(f,.16,'sine',.05,0,i*.12)),
-  firehorn:()=>{if(soundOn&&AC){const t=AC.currentTime;for(const f of[220,277])horn2(t,f,.5,.05)}},
-  buy:()=>{tone(1319,.12,'sine',.07);tone(1760,.15,'sine',.07,0,.08);tone(2637,.35,'sine',.05,0,.16)},
-  crane:()=>{noise(1.1,.05,'lowpass',300,2,0,1400);tone(160,.12,'square',.03,0,.33);noise(.08,.12,'bandpass',2500,4,.33)}
-});
-
-
-/* ---------- Hintergrundmusik: komponierte Ohrwürmer je Welt, live gespielt ---------- */
-let MUS=null,musOn=true,musTimer=0,musNext=0,musStep=0,musWorld='';
-try{musOn=localStorage.getItem('honkaloop-mus')!=='0'}catch(e){}
-// Noten: [Start in 16teln, MIDI-Ton, Länge in 16teln]
-const SONGS={
-  wiese:{bpm:124,drum:'pop',lead:'chip',comp:'stab',bass:'bounce',
-    A:{ch:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],mel:[
-      [[0,76,3],[3,79,3],[6,76,2],[8,72,2],[10,74,2],[12,76,4]],
-      [[0,74,3],[3,79,3],[6,74,2],[8,71,2],[10,74,2],[12,79,4]],
-      [[0,72,3],[3,76,3],[6,81,2],[8,79,2],[10,76,2],[12,72,4]],
-      [[0,77,2],[2,76,2],[4,74,2],[6,72,2],[8,74,4],[12,67,2],[14,71,2]]]},
-    B:{ch:[[53,57,60],[55,59,62],[60,64,67],[55,59,62]],mel:[
-      [[0,81,2],[2,81,2],[4,79,2],[6,77,2],[8,79,6],[14,77,2]],
-      [[0,79,2],[2,79,2],[4,77,2],[6,76,2],[8,74,6],[14,76,2]],
-      [[0,76,2],[2,79,2],[4,84,4],[8,83,2],[10,81,2],[12,79,4]],
-      [[0,81,4],[4,79,4],[8,83,8]]]}},
-  strand:{bpm:108,drum:'dembow',lead:'steel',comp:'skank',bass:'tropic',
-    A:{ch:[[65,69,72],[60,64,67],[62,65,69],[58,62,65]],mel:[
-      [[0,81,2],[3,81,1],[4,79,2],[6,77,2],[10,81,2],[12,84,3]],
-      [[0,84,2],[3,82,1],[4,81,2],[6,79,2],[10,76,2],[12,79,3]],
-      [[0,77,2],[3,81,1],[4,86,2],[6,84,2],[10,81,2],[12,77,3]],
-      [[0,74,2],[3,77,1],[4,82,2],[6,81,2],[8,79,4],[12,77,2],[14,79,2]]]},
-    B:{ch:[[58,62,65],[60,64,67],[57,60,64],[62,65,69]],mel:[
-      [[0,86,3],[3,84,3],[6,82,2],[8,81,2],[10,82,2],[12,84,4]],
-      [[0,84,3],[3,82,3],[6,81,2],[8,79,2],[10,81,2],[12,79,4]],
-      [[0,81,3],[3,79,3],[6,77,2],[8,76,2],[10,77,2],[12,81,4]],
-      [[0,77,4],[4,81,4],[8,86,8]]]}},
-  winter:{bpm:120,drum:'sleigh',lead:'glock',comp:'arp',bass:'bounce',
-    A:{ch:[[62,66,69],[59,62,66],[55,59,62],[57,61,64]],mel:[
-      [[0,81,2],[2,78,2],[4,74,2],[6,78,2],[8,81,4],[12,86,4]],
-      [[0,83,2],[2,81,2],[4,78,2],[6,74,2],[8,76,4],[12,78,4]],
-      [[0,79,2],[2,83,2],[4,86,2],[6,83,2],[8,81,4],[12,79,4]],
-      [[0,78,2],[2,76,2],[4,73,2],[6,76,2],[8,81,8]]]},
-    B:{ch:[[55,59,62],[57,61,64],[62,66,69],[57,61,64]],mel:[
-      [[0,86,4],[4,83,2],[6,79,2],[8,81,4],[12,83,4]],
-      [[0,85,4],[4,81,2],[6,76,2],[8,78,4],[12,81,4]],
-      [[0,86,2],[2,85,2],[4,83,2],[6,81,2],[8,78,2],[10,81,2],[12,86,4]],
-      [[0,88,4],[4,85,4],[8,81,8]]]}},
-  wueste:{bpm:102,drum:'gallop',lead:'twang',comp:'strum',bass:'gallop',
-    A:{ch:[[64,68,71],[65,69,72],[62,65,69],[64,68,71]],mel:[
-      [[0,76,1],[1,77,1],[2,80,2],[4,81,2],[6,80,2],[8,77,2],[10,76,6]],
-      [[0,77,1],[1,80,1],[2,81,2],[4,83,2],[6,84,2],[8,83,2],[10,81,6]],
-      [[0,81,2],[2,80,2],[4,77,2],[6,81,2],[8,80,2],[10,77,2],[12,76,4]],
-      [[0,76,2],[2,77,1],[3,76,1],[4,74,2],[6,76,2],[8,71,8]]]},
-    B:{ch:[[57,60,64],[55,59,62],[53,57,60],[64,68,71]],mel:[
-      [[0,84,2],[2,83,2],[4,81,4],[8,84,2],[10,86,2],[12,88,4]],
-      [[0,86,2],[2,84,2],[4,83,4],[8,79,2],[10,83,2],[12,86,4]],
-      [[0,84,2],[2,83,2],[4,81,2],[6,77,2],[8,81,4],[12,84,4]],
-      [[0,83,2],[2,81,2],[4,80,2],[6,77,2],[8,76,8]]]}},
-  nacht:{bpm:118,drum:'wave',lead:'saw',comp:'pad',bass:'drive',
-    A:{ch:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],mel:[
-      [[0,76,4],[4,72,2],[6,76,2],[8,79,4],[12,76,2],[14,74,2]],
-      [[0,72,4],[4,69,2],[6,72,2],[8,77,4],[12,76,2],[14,74,2]],
-      [[0,72,2],[2,74,2],[4,76,4],[8,79,2],[10,81,2],[12,79,4]],
-      [[0,74,4],[4,71,4],[8,74,2],[10,76,2],[12,74,4]]]},
-    B:{ch:[[53,57,60],[55,59,62],[52,55,59],[57,60,64]],mel:[
-      [[0,81,6],[6,79,2],[8,77,4],[12,76,4]],
-      [[0,79,6],[6,77,2],[8,76,4],[12,74,4]],
-      [[0,76,4],[4,79,4],[8,83,4],[12,81,2],[14,79,2]],
-      [[0,81,8],[8,76,4],[12,72,4]]]}}
-};
-const mtof=m=>440*Math.pow(2,(m-69)/12);
-function musBus(){
-  if(!MUS){const g=AC.createGain();g.gain.value=0;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;g.connect(lp);lp.connect(MASTER);
-    const dl=AC.createDelay(1.5),fb=AC.createGain(),wet=AC.createGain(),dlp=AC.createBiquadFilter();fb.gain.value=.3;wet.gain.value=.22;dlp.type='lowpass';dlp.frequency.value=2500;dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(g);
-    MUS={g,dl}}
-  return MUS;
-}
-function voice(type,t,f,d,v,echo){
-  const out=MUS.g,env=(g,a,dd,vv)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vv,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dd)};
-  const route=g=>{g.connect(out);if(echo)g.connect(MUS.dl)};
-  const osc=(tp,fr,vv,dd,a)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=tp;o.frequency.value=fr;env(g,a||.004,dd,vv);o.connect(g);route(g);o.start(t);o.stop(t+dd+.05);return o};
-  const nz=(dd,vv,ft,ff,q,a)=>{const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();src.buffer=BUF.noise;fl.type=ft;fl.frequency.value=ff;fl.Q.value=q||1;env(g,a||.002,dd,vv);src.connect(fl);fl.connect(g);g.connect(out);src.start(t,Math.random()*1.5);src.stop(t+dd+.05)};
-  switch(type){
-    case 'chip':{const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='square';o.frequency.value=f;l.frequency.value=6;lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);lp.type='lowpass';lp.frequency.value=3400;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v*.8,t+Math.max(.02,d-.05));g.gain.exponentialRampToValueAtTime(.0001,t+d+.08);o.connect(lp);lp.connect(g);route(g);o.start(t);l.start(t);o.stop(t+d+.12);l.stop(t+d+.12);break}
-    case 'saw':{for(const dt2 of[-8,8]){const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt2;lp.type='lowpass';lp.Q.value=4;lp.frequency.setValueAtTime(3600,t);lp.frequency.exponentialRampToValueAtTime(900,t+d+.1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*.6,t+.012);g.gain.setValueAtTime(v*.45,t+Math.max(.03,d-.04));g.gain.exponentialRampToValueAtTime(.0001,t+d+.15);o.connect(lp);lp.connect(g);route(g);o.start(t);o.stop(t+d+.2)}break}
-    case 'steel':osc('sine',f,v,d+.25);osc('sine',f*2,v*.35,d*.6+.1);osc('sine',f*3.01,v*.12,.12);break;
-    case 'marimba':osc('sine',f,v,.35);osc('sine',f*4,v*.2,.07);break;
-    case 'glock':osc('sine',f,v,.9);osc('sine',f*2.76,v*.3,.4);osc('sine',f*5.4,v*.12,.18);osc('triangle',f*2,v*.25,.5);break;
-    case 'bell':osc('sine',f,v,.6);osc('sine',f*2.76,v*.25,.3);break;
-    case 'twang':{const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*.94,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);lp.type='lowpass';lp.Q.value=6;lp.frequency.setValueAtTime(2600,t);lp.frequency.exponentialRampToValueAtTime(600,t+d+.2);env(g,.004,d+.25,v);o.connect(lp);lp.connect(g);route(g);o.start(t);o.stop(t+d+.3);break}
-    case 'whistle':{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sine';o.frequency.value=f;l.frequency.value=5.5;lg.gain.value=f*.02;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v*.85,t+Math.max(.06,d-.05));g.gain.exponentialRampToValueAtTime(.0001,t+d+.1);o.connect(g);route(g);o.start(t);l.start(t);o.stop(t+d+.15);l.stop(t+d+.15);break}
-    case 'pluck':{const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='square';o.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(2800,t);lp.frequency.exponentialRampToValueAtTime(500,t+d);env(g,.003,d,v);o.connect(lp);lp.connect(g);route(g);o.start(t);o.stop(t+d+.05);break}
-    case 'bass':osc('triangle',f,v,d,.006);osc('sine',f,v*.8,d,.006);break;
-    case 'sawbass':{const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.Q.value=3;lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(220,t+d);env(g,.004,d,v);o.connect(lp);lp.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05);osc('sine',f,v*.6,d);break}
-    case 'pad':{for(const dt2 of[-7,7]){const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt2;lp.type='lowpass';lp.frequency.value=1100;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.25);g.gain.setValueAtTime(v,t+d-.2);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(lp);lp.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}break}
-    case 'kick':{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(g,.002,.28,v);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3);nz(.02,v*.25,'highpass',3000);break}
-    case 'snare':nz(.18,v,'bandpass',1900,.8);osc('triangle',190,v*.5,.1);break;
-    case 'clap':for(let k=0;k<3;k++){const tt=t+k*.011;const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();src.buffer=BUF.noise;fl.type='bandpass';fl.frequency.value=1500;fl.Q.value=1.2;g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(v,tt+.002);g.gain.exponentialRampToValueAtTime(.0001,tt+(k===2?.16:.02));src.connect(fl);fl.connect(g);g.connect(out);src.start(tt,Math.random());src.stop(tt+.2)}break;
-    case 'hat':nz(.04,v,'highpass',8000);break;
-    case 'ohat':nz(.22,v,'highpass',7000);break;
-    case 'shaker':nz(.06,v,'bandpass',6500,1.5,.01);break;
-    case 'jingle':nz(.09,v,'bandpass',8500,3);osc('sine',2900+Math.random()*900,v*.2,.06);break;
-    case 'tom':{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.18);env(g,.003,.25,v);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3);break}
-    case 'crash':nz(1.4,v,'highpass',5000,.7);break;
-  }
-}
-function musStepAt(i,t){
-  const S=SONGS[world]||SONGS.wiese,sx=60/S.bpm/4,st=i%16,k=Math.floor(i/16);
-  if(musWorld!==world){musWorld=world;MUS.dl.delayTime.setValueAtTime(sx*3,t)}
-  const intro=k<2,j=intro?0:(k-2)%16,sec=intro||j<8?S.A:S.B,bi=intro?0:j%4,pass2=!intro&&Math.floor(j/4)%2===1,fill=!intro&&j%8===7&&st>=8,isB=!intro&&j>=8;
-  const ch=sec.ch[bi],root=ch[0];
-  // Schlagzeug
-  const D=S.drum;
-  if(!intro&&j%8===0&&st===0)voice('crash',t,0,0,.05);
-  if(fill){voice(D==='gallop'?'tom':'snare',t,220-(st-8)*14,0,.05+(st-8)*.012);}
-  else if(D==='pop'){if(st===0||st===8||(st===10&&isB))voice('kick',t,0,0,.5);if(st===4||st===12)voice('snare',t,0,0,.13);if(st%2===0)voice('hat',t,0,0,st%4===2?.05:.03);if(st===14)voice('ohat',t,0,0,.03)}
-  else if(D==='dembow'){if(st%4===0)voice('kick',t,0,0,.45);if(st===3||st===6||st===11||st===14)voice('snare',t,0,0,.1);voice('shaker',t,0,0,st%2?.02:.035)}
-  else if(D==='sleigh'){if(st%4===0)voice('kick',t,0,0,.42);if(st===4||st===12)voice('clap',t,0,0,.12);voice('jingle',t,0,0,st%4===2?.05:.025)}
-  else if(D==='gallop'){if(st===0||st===8)voice('kick',t,0,0,.45);if([0,3,4,8,11,12].includes(st))voice('tom',t,st%4===0?110:150,0,.16);if(st===4||st===12)voice('clap',t,0,0,.06);if(st%2===0)voice('shaker',t,0,0,.025)}
-  else if(D==='wave'){if(st%4===0)voice('kick',t,0,0,.5);if(st===4||st===12){voice('snare',t,0,0,.13);voice('clap',t,0,0,.06)}voice('hat',t,0,0,st%2?.018:.035)}
-  // Bass
-  const B=S.bass;
-  if(B==='bounce'&&st%2===0)voice('bass',t,mtof(root-24+(st%4===2?12:0)),sx*1.6,.32);
-  if(B==='tropic'&&[0,3,8,11,14].includes(st))voice('bass',t,mtof(root-24+(st===11?7:st===14?12:0)),sx*2.2,.34);
-  if(B==='gallop'&&[0,3,4,8,11,12].includes(st))voice('bass',t,mtof(root-24+(st===12?7:0)),sx*1.4,.32);
-  if(B==='drive'&&st%2===0)voice('sawbass',t,mtof(root-24),sx*1.5,.2);
-  // Begleitung
-  const C=S.comp;
-  if(C==='stab'&&(st===2||st===6||st===10||st===14))for(const n of ch)voice('pluck',t,mtof(n+12),sx*1.2,.025);
-  if(C==='skank'&&(st===2||st===6||st===10||st===14))for(const n of ch)voice('marimba',t,mtof(n+12),0,.045);
-  if(C==='strum'&&(st===0||st===6||st===8||st===14))ch.forEach((n,q)=>voice('twang',t+q*.018,mtof(n),sx*2,.03));
-  if(C==='pad'&&st===0)for(const n of ch)voice('pad',t,mtof(n),sx*16,.03);
-  if((C==='arp'||C==='pad'||pass2||isB)&&!fill){const arp=[0,1,2,1];const n=ch[arp[st%4]]+(st>=8?24:12);if(C==='arp'||C==='pad')voice(C==='arp'?'bell':'pluck',t,mtof(n),sx*1.5,C==='arp'?.04:.022,true);else if(st%2===1)voice('pluck',t,mtof(n),sx,.014)}
-  // Melodie
-  if(!intro){for(const [s0,n,len] of sec.mel[bi])if(s0===st){
-    const lead=S.lead,v={chip:.05,saw:.06,steel:.11,glock:.07,twang:.07}[lead];
-    voice(lead,t,mtof(n),sx*len,v,true);
-    if(isB&&pass2)voice(lead==='twang'?'whistle':lead,t,mtof(n+(lead==='twang'?12:-12)),sx*len,v*(lead==='twang'?.9:.5),true);
-  }}
-}
-function musTick(){if(!AC||!MUS)return;if(musNext<AC.currentTime)musNext=AC.currentTime+.05;const S=SONGS[world]||SONGS.wiese;while(musNext<AC.currentTime+.3){musStepAt(musStep,musNext);musNext+=60/S.bpm/4;musStep++}}
+/* Musik: eine nahtlose Schleife je Welt; die Dateien sind vorn und hinten um 0,25 s periodisch verlängert */
+const musVol=()=>soundOn&&musOn?.34:0;
+function duck(sec){if(!MUS||!musVol())return;const g=MUS.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.09,t,.06);g.setTargetAtTime(musVol(),t+sec,.5)}
+function musStop(fade){if(!MUS)return;const m=MUS;MUS=null;musPos[m.w]=(((AC.currentTime-m.t0)%m.len)+m.len)%m.len;m.g.gain.cancelScheduledValues(AC.currentTime);m.g.gain.setTargetAtTime(0,AC.currentTime,fade/3);try{m.s.stop(AC.currentTime+fade*1.6)}catch(e){}}
+const musPos={};let musBuf=null,musBufW='';
 function musUpdate(){
-  if(!AC||!BUF.noise)return;musBus();
-  const on=soundOn&&musOn;
-  MUS.g.gain.cancelScheduledValues(AC.currentTime);MUS.g.gain.setTargetAtTime(on?.42:0,AC.currentTime,on?.8:.15);
-  if(on&&!musTimer){musNext=AC.currentTime+.15;musStep=0;musTimer=setInterval(musTick,60);musTick()}
-  if(!on&&musTimer){clearInterval(musTimer);musTimer=0}
+  if(!AC)return;
+  if(!musVol()){musReq++;musStop(.2);return}
+  if(MUS&&MUS.w===world){MUS.g.gain.setTargetAtTime(musVol(),AC.currentTime,.2);return}
+  const w=world,id=++musReq,ac=AC;musStop(.5);
+  const go=b=>{
+    if(id!==musReq||AC!==ac||!musVol())return;musBuf=b;musBufW=w;
+    const s=AC.createBufferSource(),g=AC.createGain(),len=SONG_LEN[w],t=AC.currentTime+.05,p=musPos[w]||0;
+    s.buffer=b;s.loop=true;s.loopStart=.2;s.loopEnd=.2+len;g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(musVol(),t,.35);s.connect(g);g.connect(MASTER);s.start(t,.2+p);MUS={s,g,w,len,t0:t-p};
+  };
+  if(musBuf&&musBufW===w)go(musBuf);else fetchAudio(w).then(b=>AC===ac?decode(ac,b):null).then(b=>b&&go(b)).catch(()=>{});
 }
 function musUi(){const b=$('musBtn');if(b)b.querySelector('span').textContent=musOn?'Musik an':'Musik aus';if(b)b.classList.toggle('off',!musOn)}
-// Umgebungsgeräusche
 let ambT=3;
-function ambient(){
-  if(!soundOn||!AC||!BUF.noise)return;
-  if(world==='wiese'){const n=2+Math.floor(Math.random()*3),f=2600+Math.random()*1600;for(let i=0;i<n;i++)tone(f+(i%2)*500,.07,'sine',.012,f*1.35,i*.09)}
-  else if(world==='strand'){noise(2.4,.03,'lowpass',380,.7,0,900);if(Math.random()<.35)for(let i=0;i<3;i++)tone(1250,.22,'triangle',.012,900,.4+i*.28)}
-  else if(world==='winter'){noise(3,.025,'bandpass',600,.8,0,1100);if(Math.random()<.3)tone(3520,.6,'sine',.008,0,.5)}
-  else if(world==='wueste'){noise(3.2,.028,'bandpass',450,.9,0,950);if(Math.random()<.3)tone(900,.5,'sine',.01,500,.6)}
-  else{noise(2.5,.02,'lowpass',220,.7);if(Math.random()<.35)horn(AC.currentTime+.4+Math.random(),.35,.008,[311,370])}
-}
+function ambient(){play('a_'+world,.22,.94+Math.random()*.12)}
 // Beim Verlassen des Spiels den Audio-Kontext ganz schließen: angehalten reicht nicht, iOS hält sonst die Audio-Sitzung und verdrängt z. B. die Musik von Domik.
-// Beim nächsten Antippen baut au() alles neu auf.
+// Beim nächsten Antippen baut au() alles neu auf, die Musik läuft an derselben Stelle weiter.
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden||!AC)return;
-  clearInterval(musTimer);musTimer=0;
-  const old=AC;AC=null;MASTER=null;MUS=null;BUF={};
-  old.close().catch(()=>{});
+  if(MUS)musPos[MUS.w]=(((AC.currentTime-MUS.t0)%MUS.len)+MUS.len)%MUS.len;
+  const old=AC;AC=null;MASTER=null;MUS=null;musReq++;old.close().catch(()=>{});
 });
+// iOS gibt den Ton erst nach dem Loslassen frei
+let audOn=false;for(const ev of['touchend','click'])document.addEventListener(ev,()=>{if(AC)audOn=true;if(audOn&&(!AC||AC.state!=='running'))au()},{passive:true});
+// leises Klacken für Menüknöpfe
+document.addEventListener('click',e=>{const b=e.target.closest('button,a.big2');if(b&&!['resetBtn'].includes(b.id)){au();sfx.tick()}},true);
 
 /* ---------- Layout & Ringstraße ---------- */
 function layout(){
@@ -741,7 +555,7 @@ function layout(){
   ox=(W-cols*cell)/2;oy=top+Math.min(extra*.4,cell*1.1)+roadW/2+g;
   Lx=ox-g;Rx=ox+cols*cell+g;Ty=oy-g;By=oy+LH+g;cxg=ox+cols*cell/2;
   qW=cell*1.28;qRoad=nQ*qW+cell*.3;qy0=By+roadW/2+cell*1.1;qSH=cell*1.12;
-  world=save.sel.world||'wiese';document.body.style.background=TH[world].g[1];
+  world=save.sel.world||'wiese';document.body.style.background=TH[world].g[1];if(AC&&(!MUS||MUS.w!==world))musUpdate();
   buildLoop();
   sIn=[];sOut=[];for(let i=0;i<cols;i++){const x=ox+(i+.5)*cell;sIn.push(sAt({x,y:Ty}));sOut.push(sAt({x,y:By}))}
   sQ=[];for(let j=0;j<nQ;j++)sQ.push(sAt({x:qX(j),y:By}));
@@ -882,7 +696,7 @@ function lifeUpdate(dt){
     if(b.t==='vulture'){b.a+=b.va*dt;b.x=b.cx+Math.cos(b.a)*b.rad;b.y=b.cy+Math.sin(b.a)*b.rad;b.dir=b.a+(b.va>0?PI/2:-PI/2)}
     else{b.x+=b.vx*dt;b.y+=b.vy*dt+(b.t==='bat'?Math.sin(b.ph*.3)*cell*.6*dt:0);b.dir=Math.atan2(b.vy,b.vx);if(b.x<-cell*4&&b.vx<0||b.x>W+cell*4&&b.vx>0)Object.assign(b,newBird(b.t,0))}}
   for(const f of flies){f.ph+=dt*(f.c==='firefly'?2:14);f.vx+=(Math.random()-.5)*cell*6*dt;f.vy+=(Math.random()-.5)*cell*6*dt;f.vx*=.96;f.vy*=.96;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<0||f.x>W)f.vx*=-1;if(f.y<0||f.y>H)f.vy*=-1;f.x=Math.max(0,Math.min(W,f.x));f.y=Math.max(0,Math.min(H,f.y))}
-  if(state==='play'||state==='menu'){idleT-=dt;if(idleT<=0){idleT=2+Math.random()*3.5;const ps=cars.filter(c=>c.state==='park'&&!c.hid&&c.it>=.32&&c.y<H-cell);if(ps.length){const c=ps[Math.floor(Math.random()*ps.length)];c.idle=.8;if(state==='play'&&soundOn&&AC&&Math.random()<.2)horn(AC.currentTime,.09,.012,[520,620])}}}
+  if(state==='play'||state==='menu'){idleT-=dt;if(idleT<=0){idleT=2+Math.random()*3.5;const ps=cars.filter(c=>c.state==='park'&&!c.hid&&c.it>=.32&&c.y<H-cell);if(ps.length){const c=ps[Math.floor(Math.random()*ps.length)];c.idle=.8;if(state==='play'&&soundOn&&AC&&Math.random()<.2)playHorn('std',0,.05)}}}
   for(const c of cars)if(c.idle>0)c.idle-=dt;
   ambT-=dt;if(ambT<=0){ambT=world==='strand'?3+Math.random()*2.5:4+Math.random()*6;ambient()}
 }
@@ -977,7 +791,7 @@ function bestMove(ms){ // erst die geprüfte Lösung, sonst neu suchen
   const m=solve(P,G,Math.random,ms);if(!m||!m.length)return -1;for(let i=0;i<8;i++)route(P,G,m,planMap);return m[0];
 }
 function reveal(){ // verdeckte Autos aufdecken, sobald sie vorn stehen
-  const show=c=>{if(c&&c.hid){c.hid=false;c.flash=.5;c.pop=.3;if(state==='play')tone(1175,.12,'sine',.04,1568)}};
+  const show=c=>{if(c&&c.hid){c.hid=false;c.flash=.5;c.pop=.3;if(state==='play')sfx.show()}};
   S.lanes.forEach(l=>{if(l.c.length){show(l.c[0]);show(l.c[l.c.length-1])}});S.q.forEach((q,j)=>show(q[S.qi[j]]));
 }
 function updHud(){
@@ -1147,7 +961,7 @@ function clear(c){ // ist die Einfädelstelle frei?
 }
 function turnTo(c,ta,dt){let da=ta-c.a;while(da>PI)da-=2*PI;while(da<-PI)da+=2*PI;c.a+=da*Math.min(1,dt*18)}
 function move(c,dt){c.ps=Math.min(c.P.len,c.ps+c.v*dt);const p=at(c.P,c.ps),q=at(c.P,c.ps+cell*.22);c.x=p.x;c.y=p.y;if(Math.hypot(q.x-p.x,q.y-p.y)>.5)turnTo(c,Math.atan2(q.y-p.y,q.x-p.x),dt)}
-function boomCar(c){parts.push({t:'fl',x:c.x,y:c.y,vx:0,vy:0,l:0,m:.3,r:cell*.8,col:c.col});for(let i=0;i<9;i++){const a=Math.random()*PI*2,v=cell*(2+Math.random()*4);parts.push({t:'s',x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:.45,col:i%3?c.col:'#fff'})}tone(520+c.y%300,.08,'triangle',.03)}
+function boomCar(c){parts.push({t:'fl',x:c.x,y:c.y,vx:0,vy:0,l:0,m:.3,r:cell*.8,col:c.col});for(let i=0;i<9;i++){const a=Math.random()*PI*2,v=cell*(2+Math.random()*4);parts.push({t:'s',x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:.45,col:i%3?c.col:'#fff'})}sfx.pop()}
 const calm=()=>!S.ring.some(c=>c.state!=='ring')&&!S.lanes.some(l=>l.clr||l.busy>0)&&!cars.some(c=>c.state==='in');
 function update(dt){
   clock+=dt;
@@ -1403,7 +1217,7 @@ $('restartAll').onclick=()=>{
     el.querySelector('#rsLvl').onclick=()=>{save.lv4=1;save.st4={};store();closePanel();hideAll();startLevel(1);toast('Level zurückgesetzt – auf geht’s!')};
     const all=el.querySelector('#rsAll');let armed=false;
     all.onclick=()=>{
-      if(!armed){armed=true;all.textContent='Sicher?';tone(330,.12,'triangle',.06);setTimeout(()=>{if(armed){armed=false;all.textContent='Alles'}},3000);return}
+      if(!armed){armed=true;all.textContent='Sicher?';sfx.nope();setTimeout(()=>{if(armed){armed=false;all.textContent='Alles'}},3000);return}
       try{localStorage.removeItem('honkaloop')}catch(e){}
       save={lvl:1,stars:{},lv4:1,st4:{},coins:0,owned:{paint:['std'],car:[],trail:['smoke'],world:['wiese'],horn:['std'],rare:[]},sel:{paint:'std',trail:'smoke',world:'wiese',horn:'std'},carsOn:{},items:{tow:0,heart:0,undo:0,skip:0},stats:{},ach:[],daily:{last:'',streak:0},wheelDay:'',up:{magnet:0,heart:0,turbo:0,bonus:0},city:[],cityDay:''};
       coins=0;store();closePanel();hideAll();startLevel(1);updMenu();toast('Alles zurückgesetzt – viel Spaß beim Neustart!');
@@ -1417,12 +1231,12 @@ $('resetBtn').onclick=()=>{au();if(state==='play'||state==='fail'){hideAll();sta
 $('lvBtn').onclick=()=>{if(state==='play'){state='menu';$('tip').classList.add('hide');$('playBtn').textContent='Weiterspielen';$('ovStart').classList.remove('hide')}};
 function hint(silent){
   const j=bestMove(silent?60:450);
-  if(j>=0){hintQ=j;hintT=3;if(!silent)tone(880,.1,'sine',.07,1175);return true}
+  if(j>=0){hintQ=j;hintT=3;if(!silent)sfx.ding();return true}
   if(!silent){msg('Von hier gibt es kaum einen Weg – nimm einen Zug zurück',2600);sfx.nope()}return false;
 }
 $('hintBtn').onclick=()=>{au();if(state==='play')hint(false)};
 function sndUi(){$('sndWave').style.opacity=soundOn?1:.15;$('sndBtn').querySelector('span').textContent=soundOn?'Ton an':'Ton aus';$('sndBtn').classList.toggle('off',!soundOn)}
-$('sndBtn').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('honkaloop-snd',soundOn?'1':'0')}catch(e){}sndUi();au();musUpdate();if(soundOn)tone(880,.25,'sine',.08)};
+$('sndBtn').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('honkaloop-snd',soundOn?'1':'0')}catch(e){}sndUi();au();musUpdate();if(soundOn)sfx.ding()};
 sndUi();
 
 
@@ -1494,12 +1308,12 @@ $('items').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;au();
   const it=SHOP[shopTab][+b.dataset.i],own=owned(shopTab,it.id);
   if(!own){
-    if(coins<it.p){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.innerHTML=`Noch ${it.p-coins}`;tone(220,.15,'triangle',.06);setTimeout(renderShop,1100);return}
+    if(coins<it.p){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.innerHTML=`Noch ${it.p-coins}`;sfx.nope();setTimeout(renderShop,1100);return}
     coins-=it.p;save.coins=coins;save.owned[shopTab].push(it.id);
     if(shopTab==='car')save.carsOn[it.id]=true;else save.sel[shopTab]=it.id;
     sfx.buy();
-  }else if(shopTab==='car'){save.carsOn[it.id]=save.carsOn[it.id]===false;tone(880,.08,'sine',.06)}
-  else{save.sel[shopTab]=it.id;tone(880,.08,'sine',.06)}
+  }else if(shopTab==='car'){save.carsOn[it.id]=save.carsOn[it.id]===false}
+  else{save.sel[shopTab]=it.id}
   if(shopTab==='horn')playHorn(save.sel.horn,.05);
   if(shopTab==='world'&&save.sel.world!==world){layout()}
   if(shopTab==='paint')warm();
@@ -1542,8 +1356,8 @@ function msg(t,ms){const e=$('tip');e.textContent=t;e.classList.remove('hide');c
 function useHelp(id){
   const h=HELP.find(x=>x.id===id);
   if(!canHelp(id))return false;
-  if(!(save.items[id]>0)&&coins<h.p){msg(`${h.n} kostet ${h.p} Münzen – du hast ${coins}`);tone(220,.15,'triangle',.06);return false}
-  if(id==='tow'){towSel=true;$('towBtn').classList.add('on');const t=$('tip');clearTimeout(msg.t);t.textContent='Tippe in der Schlange das Auto an, das der Kran holen soll';t.classList.remove('hide');tone(660,.1,'sine',.06,880);return true}
+  if(!(save.items[id]>0)&&coins<h.p){msg(`${h.n} kostet ${h.p} Münzen – du hast ${coins}`);sfx.nope();return false}
+  if(id==='tow'){towSel=true;$('towBtn').classList.add('on');const t=$('tip');clearTimeout(msg.t);t.textContent='Tippe in der Schlange das Auto an, das der Kran holen soll';t.classList.remove('hide');return true}
   payHelp(id);
   if(id!=='skip')helps++;
   if(id==='heart'){S.cap++;updHud();sfx.buy();say('+1 PLATZ',W/2,(Ty+By)/2,'#8affb0',cell*.6)}
@@ -1602,7 +1416,7 @@ let toastQ=[],toastOn=false;
 function toast(t){toastQ.push(t);if(!toastOn)nextToast()}
 function nextToast(){const t=toastQ.shift();if(!t){toastOn=false;return}toastOn=true;$('toastTxt').textContent=t;$('toast').classList.remove('hide');setTimeout(()=>{$('toast').classList.add('hide');setTimeout(nextToast,350)},2600)}
 function checkAch(){
-  for(const a of ACH){if(save.ach.includes(a.id))continue;const [v,goal]=a.g();if(v>=goal){save.ach.push(a.id);coins+=a.r;save.coins=coins;store();$('coinN').textContent=coins;toast(`Erfolg: ${a.n} · +${a.r} Münzen`);tone(1047,.15,'sine',.07);tone(1568,.3,'sine',.06,0,.12)}}
+  for(const a of ACH){if(save.ach.includes(a.id))continue;const [v,goal]=a.g();if(v>=goal){save.ach.push(a.id);coins+=a.r;save.coins=coins;store();$('coinN').textContent=coins;toast(`Erfolg: ${a.n} · +${a.r} Münzen`);sfx.combo(4)}}
 }
 function updMenu(){
   $('wheelBd').style.display=save.wheelDay!==today()?'':'none';
@@ -1664,7 +1478,7 @@ function openWheel(){
       let to=base;while(to>from-PI*2*turns)to-=PI*2;to=from-((from-to)%(PI*2))-PI*2*turns;to=base-PI*2*Math.ceil((base-from)/(PI*2))-PI*2*turns;
       spinning=true;cancelAnimationFrame(wheelAnim);el.querySelector('#wres').textContent='…';btn.disabled=true;btn.style.opacity=.6;
       const t0=performance.now(),D=4200;let lastSeg=Math.floor((wheelRot+sg/2)/sg);
-      const step=now=>{const t=Math.min(1,(now-t0)/D),e=1-(1-t)**4;wheelRot=from+(to-from)*e;const sgi=Math.floor((wheelRot+sg/2)/sg);if(sgi!==lastSeg){lastSeg=sgi;tone(1800,.03,'square',.02)}drawWheel(cv);
+      const step=now=>{const t=Math.min(1,(now-t0)/D),e=1-(1-t)**4;wheelRot=from+(to-from)*e;const sgi=Math.floor((wheelRot+sg/2)/sg);if(sgi!==lastSeg){lastSeg=sgi;sfx.peg(.95+Math.random()*.1)}drawWheel(cv);
         if(t<1)wheelAnim=requestAnimationFrame(step);else{spinning=false;wheelRot=((wheelRot%(PI*2))+PI*2)%(PI*2);prize(WHEEL[k],el,btn)}};
       wheelAnim=requestAnimationFrame(step);
     };
@@ -1708,7 +1522,7 @@ function openChest(free){
         c.fillStyle='#ffc531';c.fillRect(-S,-S*.22,S*2,S*.14);c.fillRect(-S*.14,-S*.85,S*.28,S*1.45);
         c.fillStyle='#fff6c8';c.beginPath();c.arc(0,S*.05,S*.12,0,7);c.fill();c.fillStyle='#8a4a1c';c.fillRect(-S*.03,S*.03,S*.06,S*.1);
         c.restore();
-        if(Math.floor(t*10)!==Math.floor((t-.016)*10)&&t<1.1)tone(300+t*400,.05,'square',.02);
+        if(Math.floor(t*10)!==Math.floor((t-.016)*10)&&t<1.1)sfx.peg(.5+t*.5);
       }
       if(!$('ovPanel').classList.contains('hide'))chestAnim=requestAnimationFrame(step);
     };
@@ -1723,7 +1537,7 @@ function openAlbum(){
     const g=el.querySelector('#alb');
     g.innerHTML=RARE.map((r,i)=>{const own=save.owned.rare.includes(r.id),on=save.carsOn[r.id]!==false;return `<div class="it${own&&on?' sel':''}"><canvas data-i="${i}"></canvas><b>${own?r.n:'???'}</b>${own?`<button class="buy ${on?'cur':'ok'}" data-r="${r.id}">${on?'Aktiv':'Aus'}</button>`:'<button class="buy no" disabled>Fehlt noch</button>'}</div>`}).join('');
     g.querySelectorAll('canvas').forEach(cv=>{const r=RARE[+cv.dataset.i];preview(cv,'rare',{id:r.id,locked:!save.owned.rare.includes(r.id)},+cv.dataset.i)});
-    g.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const id=b.dataset.r;save.carsOn[id]=save.carsOn[id]===false;store();tone(880,.08,'sine',.06);openAlbum()});
+    g.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const id=b.dataset.r;save.carsOn[id]=save.carsOn[id]===false;store();openAlbum()});
     el.querySelector('#chestBtn').onclick=()=>{if(!openChest(false)){const b=el.querySelector('#chestBtn');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.textContent=`Dir fehlen ${150-coins} Münzen`}};
   });
 }
@@ -1746,7 +1560,7 @@ function openCity(){
     g.innerHTML=CITY.map((c2,i)=>{const own=save.city.includes(c2.id);return `<div class="it${own?' sel':''}"><canvas data-i="${i}"></canvas><b>${c2.n}</b><span style="font-size:13px;color:#6a7686;padding:0 4px">+${c2.inc} Münzen am Tag</span>${own?'<button class="buy cur" disabled style="opacity:1">Gebaut</button>':`<button class="buy${coins>=c2.p?'':' no'}" data-b="${c2.id}">${COIN_SVG}${c2.p}</button>`}</div>`}).join('');
     g.querySelectorAll('canvas').forEach(cv=>{const r=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||150,h=w/2;cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.scale(r,r);const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#9ae36a');gr.addColorStop(1,'#5fb43f');c.fillStyle=gr;c.fillRect(0,0,w,h);drawBuilding(c,CITY[+cv.dataset.i].id,w/2,h/2,h*.9,.6)});
     g.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const c2=CITY.find(x=>x.id===b.dataset.b);
-      if(coins<c2.p){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.textContent=`Noch ${c2.p-coins}`;tone(220,.15,'triangle',.06);return}
+      if(coins<c2.p){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.textContent=`Noch ${c2.p-coins}`;sfx.nope();return}
       addCoins(-c2.p);save.city.push(c2.id);store();sfx.buy();sfx.boom();layout();checkAch();openCity();toast(`${c2.n} gebaut!`)});
     const gb=el.querySelector('#cityGet');gb.onclick=()=>{if(!can)return;save.cityDay=today();store();addCoins(inc);sfx.win();toast(`Stadt-Einnahmen: +${inc} Münzen`);openCity()};
   });
@@ -1756,7 +1570,7 @@ function openUps(){
     const dots=u.p.map((_,i)=>`<i style="display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:4px;background:${i<l?'#ff6a2b':'#dfe4ea'}"></i>`).join('');
     return `<div class="hrow"><div class="tx"><b>${u.n}</b><span>${u.d}${max?'':` · nächste Stufe: ${u.lv[l]}`}</span><div style="margin-top:6px">${dots}</div></div>${max?'<button class="buy cur" disabled style="opacity:1">Max</button>':`<button class="buy${coins>=u.p[l]?'':' no'}" data-u="${u.id}">${COIN_SVG}${u.p[l]}</button>`}</div>`}).join(''),el=>{
     el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const u=UPS.find(x=>x.id===b.dataset.u),l=save.up[u.id]||0,pr=u.p[l];
-      if(coins<pr){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.textContent=`Noch ${pr-coins}`;tone(220,.15,'triangle',.06);return}
+      if(coins<pr){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.textContent=`Noch ${pr-coins}`;sfx.nope();return}
       addCoins(-pr);save.up[u.id]=l+1;store();sfx.buy();checkAch();openUps();toast(`${u.n}: ${u.lv[l]}`)});
   });
 }
@@ -1825,6 +1639,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)lookForUpdate()});
 
 /* Was ist neu */
 const LOG=[
+  {v:'1.3.0',d:'30.12.2026',t:['Fünf neue Musikstücke: Ska, Bossa Nova, Swing, Orient und Soul','Alle Geräusche neu: tuckernde Spielzeugautos, Quietsche-Hupen und Bläserfanfaren','Neue Klänge für alle fünf Hupen']},
   {v:'1.2.0',d:'30.12.2026',t:['Honkaloop aktualisiert sich jetzt von selbst','„Was ist neu“ zeigt dir die Änderungen jeder Version']},
   {v:'1.1.1',d:'30.12.2026',t:['Weiterempfehlen: Schick Honkaloop an Freunde','Kaffee spendieren direkt auf dem Startbildschirm']},
   {v:'1.1.0',d:'30.12.2026',t:['Neue 3D-Autos mit Gesicht und glänzendem Lack','Neue 3D-Umgebung in allen fünf Welten','Neues Menü, neue Knöpfe und neues Icon']},

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 – 2026-12-30
+
+- Musik komplett neu komponiert, ein Stück je Welt: Ska mit Bläsern (Bonbonstadt), Bossa Nova mit Flöte und Gitarre (Strand), Swing mit Vibrafon (Winter), Oud, Ney und Darbuka (Wüste), Soul mit E-Piano und gedämpfter Trompete (Nacht)
+- Alle Geräusche neu: Tuckermotor, Einparken als Marimba-Tonleiter, Bläser beim Räumen, Clownshupen beim Stau, Fanfare und Wah-Wah-Posaune
+- Alle fünf Hupen und die Umgebungsgeräusche neu; leises Klacken für Menüknöpfe
+- Musik wird bei Sieg und Niederlage kurz leiser und läuft nach einer Pause an derselben Stelle weiter
+
 ## 1.2.0 – 2026-12-30
 
 - Autoupdate: Neue Versionen werden auf dem Startbildschirm von selbst geladen, nie bei angefangenem Level (dort erscheint nur der Hinweis); geprüft wird beim Start und beim Zurückholen aus dem Hintergrund
