@@ -187,6 +187,11 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
 .sbot{width:min(100%,520px);padding:0 18px calc(env(safe-area-inset-bottom) + 14px)}
 .big{height:66px;border-radius:22px;background:linear-gradient(#ffe27a,#ffbd2e);color:var(--navy);font:400 27px/1 "Lilita One",Nunito,sans-serif;box-shadow:inset 0 3px 0 rgba(255,255,255,.75),0 7px 0 #d98200,0 14px 24px rgba(28,20,90,.35)}
 .big:active{transform:translateY(6px);box-shadow:inset 0 3px 0 rgba(255,255,255,.75),0 1px 0 #d98200}
+.sfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font:700 13px/1 Nunito,sans-serif;color:#dcd7ff;white-space:nowrap}
+.sfoot button{display:flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 11px;border-radius:14px;background:var(--y);color:#6b3a00;font:800 15px/1 Nunito,sans-serif;box-shadow:0 4px 0 #d98e00}
+.sfoot button:active{transform:translateY(3px);box-shadow:0 1px 0 #d98e00}
+.sfoot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mlist .ver{text-align:center;line-height:1.5;color:#77719f}
 .sdock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .sd{background:none;color:#fff;font:800 13px/1.2 Nunito,sans-serif;display:grid;justify-items:center;gap:6px;padding:0;white-space:nowrap}
 .sd i{position:relative;display:grid;place-items:center;width:62px;height:58px;border-radius:19px;background:#fff;box-shadow:0 5px 0 #b9b2ee;transition:transform .1s}
@@ -217,6 +222,7 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
 .dt.now{background:#fff0bd;box-shadow:0 0 0 3px var(--y)}
 .stars svg.on{fill:var(--y);filter:drop-shadow(0 4px 0 #d98200)}
 #toast,#upd{border-radius:18px;font-weight:800;color:var(--navy)}#upd button{border-radius:12px;background:var(--y);color:var(--navy)}
+@media (max-height:720px){#hero{width:min(70vw,36vh)}}
 @media (max-height:640px){.logo2{font-size:17vw}.sdock{margin-top:16px}}
 </style>
 <div class="ov" id="ovStart">
@@ -230,6 +236,7 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
       <button class="sd" id="cityBtn"><i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l4-3v14M9 21V4h6v17M15 21V9h4v12"/></svg><em id="cityBd" style="display:none">!</em></i>Stadt</button>
       <button class="sd" id="moreBtn"><i><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></i>Mehr</button>
     </nav>
+    <div class="sfoot"><button id="aboutBtn2"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Kaffee spendieren</button><span>© 2026 Dennis Hermann</span></div>
   </div>
 </div>
 <div class="ov hide" id="ovMore"><div class="card shop">
@@ -241,10 +248,11 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
     <button class="mr" id="howBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 16.8v.1"/></svg><span>So geht’s</span></button>
     <div class="m2"><button class="mr" id="musBtn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik an</span></button><button class="mr" id="sndBtn" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ton</span></button></div>
     <button class="mr" id="aboutBtn"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg><span>Kaffee spendieren</span></button>
-    <button class="mr" id="shareBtn" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
+    <button class="mr" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
     <button class="mr" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span id="updLbl">Nach Updates suchen</span></button>
     <button class="link" id="restartAll">Spielstand zurücksetzen</button>
     <div class="ver" id="ver"></div>
+    <div class="ver">© 2026 Dennis Hermann · Alle Rechte vorbehalten<br>Schriften: Lilita One und Nunito (SIL Open Font License)</div>
   </div>
 </div></div>
 <div class="ov hide" id="ovHow"><div class="card shop">
@@ -264,7 +272,7 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
     <div class="bonus" id="bonus">+15 Bonus-Münzen</div>
     <button class="big" id="nextBtn">Weiter</button>
     <button class="big2" id="garBtn2"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-7h10v7M7 17h10"/></svg>Garage</button>
-    <button class="big2" style="display:none" id="shareBtn2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
+    <button class="big2" id="shareBtn2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
     <button class="link" id="replayBtn">Level wiederholen</button>
   </div>
 </div>
@@ -307,7 +315,7 @@ const PAL=['#ff3344','#ffc21f','#2b84ff','#1fc466','#9a4dff','#ff70c4','#f3f5fa'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='1.1.0';
+const VERSION='1.1.1';
 const FONT="'Lilita One',Nunito,ui-rounded,system-ui,sans-serif";
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -1754,7 +1762,7 @@ $('wheelBtn').onclick=openWheel;$('albumBtn').onclick=openAlbum;$('achBtn').oncl
 
 
 /* ---------- Über mich ---------- */
-$('aboutBtn').onclick=()=>$('ovAbout').classList.remove('hide');$('aboutX').onclick=()=>$('ovAbout').classList.add('hide');
+$('aboutBtn2').onclick=$('aboutBtn').onclick=()=>$('ovAbout').classList.remove('hide');$('aboutX').onclick=()=>$('ovAbout').classList.add('hide');
 $('ovAbout').onclick=e=>{if(e.target.id==='ovAbout')$('ovAbout').classList.add('hide')};
 
 /* ---------- Weiterempfehlen ---------- */

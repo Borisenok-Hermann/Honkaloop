@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 – 2026-12-30
+
+- „Weiterempfehlen“ im Menü und nach jedem Level
+- „Kaffee spendieren“ jetzt direkt auf dem Startbildschirm
+- Copyright-Hinweis im Spiel und im README, Lizenztexte der Schriften beigelegt
+
 ## 1.1.0 – 2026-12-30
 
 - Neue 3D-Autos: rundliche Spielzeugautos mit Gesicht, Kontur und glänzendem Lack; Sonderfahrzeuge passend dazu

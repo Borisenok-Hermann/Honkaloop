@@ -19,3 +19,9 @@ Schick Autos aus den Warteschlangen auf die Ringstraße. Jedes parkt oben in der
 ## Versionen
 
 Siehe [CHANGELOG.md](CHANGELOG.md).
+
+## Copyright
+
+© 2026 Dennis Hermann. Alle Rechte vorbehalten.
+
+Die Schriften Lilita One und Nunito stehen unter der SIL Open Font License (Lizenztexte in `fonts/`).
