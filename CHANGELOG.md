@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 – 2026-12-30
+
+- Autos im Spiel ohne Antenne (die Kugel wirkte wie ein loser weißer Punkt)
+- Fix: Weichzeichner von iOS 26 am oberen Rand liegt nicht mehr über der Leiste; neue Installationen nutzen eine deckende Statusleiste
+- Fix: kein dunkles Rechteck mehr um die Richtungspfeile, sauberer Übergang am Bordstein der Zufahrt
+
 ## 1.3.0 – 2026-12-30
 
 - Musik komplett neu komponiert, ein Stück je Welt: Ska mit Bläsern (Bonbonstadt), Bossa Nova mit Flöte und Gitarre (Strand), Swing mit Vibrafon (Winter), Oud, Ney und Darbuka (Wüste), Soul mit E-Piano und gedämpfter Trompete (Nacht)
