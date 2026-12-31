@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1 – 2026-12-31
+
+- Leistung: Dunkelheit und Lichter der Nachtwelt einmalig in den Hintergrund gerechnet; Schatten, Scheinwerfer, Leuchteffekte und Wolken als fertige Bilder; leere Vollbild-Ebene entfernt
+- Einfärben der Autos in kleinen Schritten (höchstens etwa 5 ms je Bild), dadurch deutlich weniger Stocken beim Levelstart
+- Hintergrund wird nicht mehr zurückgelesen (kostete beim Levelstart viel Zeit)
+- Automatische Anpassung: Bei zu niedriger Bildrate werden erst Auflösung, dann Beiwerk reduziert; hinter Menüs wird seltener gezeichnet
+
 ## 1.5.0 – 2026-12-31
 
 - Sechs neue Grundmodelle, alles eigene Entwürfe: Kante (kantige Limousine), Pappe (Kompaktwagen), Kugel (Rollermobil), Welle (Landauto mit Rollverdeck), Flosse (Straßenkreuzer), Camper (Campingbus)
