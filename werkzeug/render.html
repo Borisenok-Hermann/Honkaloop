@@ -34,7 +34,7 @@ function carSDF(open){return(x,y,z)=>{
   return d}}
 const winSDF=(x,y,z)=>{const h=(y-.625)/.1;const f=mx(box2(z/(1-.09*h),y-.664,.262,.074,.05),.1-x),r=mx(box2(z/(1-.09*h),y-.635,.235,.078,.055),x+.26),s1=mx(box2(x+.095,y-.63,.215,.085,.055),.18-ab(z));
   return mn(f,mn(r,s1))};
-function mesh(sdf,m,st=.0125,lo=[-.72,-.02,-.6],hi=[.72,.92,.6]){
+function mesh(sdf,m,st=.0125,lo=[-.74,-.02,-.6],hi=[.74,1.08,.6]){
   const n=lo.map((l,i)=>Math.ceil((hi[i]-l)/st)+1),[A,B,C]=n,V=new Float32Array(A*B*C),id=(i,j,k)=>i+A*(j+B*k);
   for(let k=0;k<C;k++)for(let j=0;j<B;j++)for(let i=0;i<A;i++)V[id(i,j,k)]=sdf(lo[0]+i*st,lo[1]+j*st,lo[2]+k*st);
   const idx=new Int32Array(A*B*C).fill(-1),P=[],N=[],F=[],e=.004;
@@ -89,11 +89,62 @@ function buckel(g){
   for(const z of[1,-1]){cyl(g,chrome,.011,.011,.12,.27,.51,z*.335);sph(g,chrome,.044,.27,.575,z*.345,.55,.9,1.1)}
 }
 const col0=c=>M(c,{roughness:.2,clearcoat:1});
+
+// ===== Oldtimer-Flotte: eigene Entwürfe im Stil verschiedener Epochen =====
+const cl=(v,a=0,b=1)=>mx(a,mn(b,v));
+function shell(g,key,S,W,o={}){ // Karosserie, Fensterrahmen, Glas und aufgelegte Flächen
+  const st=window.FINE||.0115,add=(k,f,m,no=1)=>{const q=new T.Mesh(geo(key+k+st,()=>mesh(f,0,st)),m);if(no)q.userData.no=1;g.add(q)};
+  add('b',S,body,0);if(W){add('r',(x,y,z)=>smax(S(x,y,z)-.004,W(x,y,z)-(o.rim??.014),.004),o.rimM||chrome);add('g',(x,y,z)=>smax(S(x,y,z)-.011,W(x,y,z),.01),glass)}
+  (o.on||[]).forEach(([f,m,h],i)=>add('o'+i,(x,y,z)=>smax(S(x,y,z)-(h||.007),f(x,y,z),.004),m));
+}
+const arches=(d,x,y,z,xs,r,zi)=>{for(const wx of xs)d=smax(d,-mx(Math.hypot(x-wx,y-r+.005)-r-.028,zi-ab(z)),.02);return d};
+function rims(g,xs,z,r,cap=cream){for(const x of xs)for(const s of[z,-z]){cyl(g,tire,r,r,.12,x,r,s,'z');cyl(g,cap,r*.7,r*.7,.128,x,r,s,'z');cyl(g,chrome,r*.42,r*.42,.14,x,r,s,'z')}}
+function bump(g,x,y,w,r=.034,guards=0){for(const s of[1,-1]){const b=new T.Mesh(new T.CapsuleGeometry(r,w,12,24),chrome);b.rotation.x=Math.PI/2;b.position.set(s*x,y,0);g.add(b);if(guards)for(const z of[guards,-guards])rb(g,chrome,.05,.12,.045,s*(x+.015),y+.02,z,.02)}}
+function eye(g,x,y,z,r=.095,f=.55){for(const s of[z,-z]){sph(g,chrome,r*1.22,x-.02,y,s,f,1,1);sph(g,lens,r,x+.008,y,s,f*.95,1,1)}}
+const taperBox=(x,y,z,cx,cy,a,b,c,r,kx,kz,sh=0)=>{const t=cl((y-cy+b)/(2*b)),X=(x-cx-sh*t)/(1-kx*t),Z=z/(1-kz*t);return box(X,y-cy,Z,a,b,c,r)*(1-mx(kx,kz)*.8)};
+// Kante: Limousine mit geraden Linien und seitlichen Lufteinlässen
+const kanS=(x,y,z)=>{const az=ab(z);let d=box(x,y-.335,z/(1-.06*cl((y-.35)/.15)),.605,.155,.41,.055)*.95;d=smin(d,taperBox(x,y,z,-.06,.61,.36,.165,.36,.06,.24,.14,-.01),.03);d=smin(d,box(x+.36,y-.44,az-.405,.12,.055,.05,.02),.015);return arches(d,x,y,z,[.38,-.36],.145,.3)};
+const kanW=(x,y,z)=>mn(mn(mx(box2(z/(1-.3*cl(y-.62)),y-.645,.265,.085,.025),.13-x),mx(box2(z,y-.65,.24,.078,.025),x+.26)),mx(mn(box2(x-.075,y-.645,.105,.078,.02),box2(x+.175,y-.645,.105,.078,.02)),.18-ab(z)));
+// Flosse: Straßenkreuzer mit Heckflossen
+const floS=(x,y,z)=>{const az=ab(z);let d=box(x,y-.32,z,.625,.14,.42,.09)*.96;d=smin(d,el(x-.3,y-.42,z,.36,.075,.3),.05);
+  const h=.44+.2*cl((-x-.12)/.45);d=smin(d,mx(mx(az-.415,.345-az),mx(y-h,mx(-x-.64+.12*cl((y-.4)/.25),mx(x+.0,.3-y))))-.012,.035);
+  d=smin(d,taperBox(x,y,z,-.03,.585,.33,.13,.345,.085,.26,.16,-.02),.035);d=smin(d,el(x-.52,y-.4,az-.3,.15,.085,.1),.04);return arches(d,x,y,z,[.39,-.38],.14,.31)};
+const floW=(x,y,z)=>mn(mn(mx(box2(z,y-.61,.3,.075,.04),.1-x),mx(box2(z,y-.615,.27,.068,.04),x+.22)),mx(box2(x+.03,y-.61,.2,.068,.035),.18-ab(z)));
+// Kugel: winziger Rollermobil-Knirps
+const kugS=(x,y,z)=>{let d=el(x+.02,y-.47,z,.5,.39,.4);d=smin(d,box(x+.02,y-.26,z,.44,.12,.33,.1),.08);d=smin(d,el(x-.3,y-.24,ab(z)-.32,.2,.17,.11),.05);d=smax(d,-(y-.1),.03);return arches(d,x,y,z,[.3],.125,.27)};
+const kugW=(x,y,z)=>mn(mn(mx(box2(z,y-.6,.27,.125,.09),.2-x),mx(box2(z,y-.62,.2,.095,.08),x+.27)),mx(box2(x+.03,y-.62,.17,.095,.08),.2-ab(z)));
+// Camper: Campingbus
+const camS=(x,y,z)=>{const t=cl((y-.5)/.42);let d=box((x+.02*t)/(1-.05*t),y-.485,z/(1-.1*t),.6,.355,.405,.15)*.94;return arches(d,x,y,z,[.36,-.36],.14,.31)};
+const camW=(x,y,z)=>{const q=mn(box2(x-.29,y-.65,.105,.075,.035),mn(box2(x-.03,y-.65,.115,.075,.035),mn(box2(x+.24,y-.65,.115,.075,.035),box2(x+.455,y-.65,.06,.075,.03))));return mn(mn(mx(box2(z,y-.65,.285,.088,.06),.3-x),mx(box2(z,y-.655,.22,.075,.04),x+.4)),mx(q,.25-ab(z)))};
+// Welle: Landauto mit Rollverdeck und gerippter Haube
+const welS=(x,y,z)=>{const az=ab(z),u=(x+.12)/.47,arc=.5+.34*Math.sqrt(mx(0,1-u*u));let d=mx(mx(box(x+.12,y-.48,z,.45,.38,.325,.09),(y-arc)*.8),-1);d=smin(d,box(x-.36,y-.4,z/(1-.35*cl((x-.1)/.5)),.24,.115,.27,.09)*.9,.05);
+  for(const [wx,r] of[[.4,.21],[-.4,.2]])d=smin(d,el(x-wx,y-.24,az-.345,r,.19,.1),.03);d=smin(d,box(x,y-.24,z,.52,.06,.34,.05),.04);return arches(d,x,y,z,[.4,-.4],.14,.31)};
+const welW=(x,y,z)=>mn(mn(mx(box2(z,y-.655,.25,.07,.03),.18-x),mx(box2(z,y-.66,.17,.06,.05),x+.42)),mx(mn(box2(x-.08,y-.64,.11,.082,.04),box2(x+.19,y-.64,.12,.082,.05)),.2-ab(z)));
+// Pappe: Kompaktwagen mit Kulleraugen und kleinen Kanten am Heck
+const papS=(x,y,z)=>{const az=ab(z);let d=box(x,y-.335,z/(1-.05*cl((y-.3)/.2)),.575,.165,.405,.095)*.95;d=smin(d,taperBox(x,y,z,-.09,.625,.37,.18,.36,.1,.2,.13,-.02),.035);d=smin(d,box(x+.44,y-.5,az-.35,.14,.03,.035,.025),.03);d=smin(d,el(x-.5,y-.4,az-.29,.13,.13,.115),.05);return arches(d,x,y,z,[.37,-.36],.145,.3)};
+const papW=(x,y,z)=>mn(mn(mx(box2(z,y-.665,.265,.088,.05),.1-x),mx(box2(z,y-.67,.235,.08,.05),x+.29)),mx(mn(box2(x-.055,y-.66,.12,.082,.035),box2(x+.225,y-.66,.105,.078,.035)),.18-ab(z)));
+const side=(y0,h,x0,x1)=>(x,y,z)=>mx(ab(y-y0)-h,mx(mx(x0-x,x-x1),.25-ab(z)));
+const FLEET={
+ kante:g=>{shell(g,'kan',kanS,kanW,{rim:.01,on:[[(x,y,z)=>mx(mx(ab(y-.375)-.055,ab(z)-.375),.4-x),dark,.008],[side(.36,.011,-.5,.56),chrome,.01],[(x,y,z)=>mx(mx(ab(y-.38)-.045,ab(z)-.2),x+.4),dark,.007]]});rims(g,[.38,-.36],.385,.145,hub);bump(g,.63,.215,.68,.032);
+  for(const z of[.29,-.29]){cyl(g,chrome,.066,.066,.05,.6,.378,z,'x');cyl(g,lens,.052,.052,.06,.604,.378,z,'x');cyl(g,chrome,.046,.046,.05,.6,.372,z*.62,'x');cyl(g,lens,.034,.034,.06,.604,.372,z*.62,'x');rb(g,tail,.03,.085,.12,-.6,.38,z*1.08,.012);rb(g,M(0xff9a2a),.03,.04,.1,.6,.29,z*1.1,.01)}
+  for(const z of[.462,-.462]){rb(g,dark,.018,.075,.05,-.236,.44,z*.96,.008)}for(const s of[1,-1])rb(g,dark,.05,.05,.07,.2,.53,s*.44,.018)},
+ flosse:g=>{shell(g,'flo',floS,floW,{on:[[(x,y,z)=>mx(mx(ab(y-.34)-.075,ab(z)-.2),.4-x),chrome,.012],[(x,y,z)=>mx(mx(ab(y-.335-.09*cl(-x*1.4))-.036-.02*cl(-x),mx(-.56-x,x-.3)),.25-ab(z)),cream,.008],[side(.265,.01,-.6,.6),chrome,.01]]});rims(g,[.39,-.38],.395,.14);bump(g,.65,.2,.72,.042,.2);eye(g,.625,.4,.315,.072);
+  for(const z of[.38,-.38]){const c=mm(g,new T.ConeGeometry(.036,.15,20),tail,-.645,.52,z);c.rotation.z=Math.PI/2;sph(g,chrome,.04,-.585,.52,z);sph(g,tail,.045,-.62,.34,z*.8,.5,1,1.4)}
+  for(let i=0;i<5;i++)rb(g,dark,.02,.018,.36,.62,.29+i*.026,0,.006)},
+ kugel:g=>{shell(g,'kug',kugS,kugW,{on:[[(x,y,z)=>mx(mx(box2(x+.06,z,.13,.12,.04),-1),.7-y),dark,.008],[(x,y,z)=>mx(mx(ab(z)-.011,.25-x),y-.45),chrome,.01]]});rims(g,[.3],.35,.125);rims(g,[-.36],.2,.115);bump(g,.5,.17,.42,.03);
+  for(const z of[.36,-.36]){sph(g,body,.1,.33,.43,z,1.25,.95,.95);sph(g,chrome,.088,.41,.435,z,.55,1,1);sph(g,lens,.07,.43,.437,z,.55,1,1);sph(g,tail,.045,-.44,.33,z*.75,.6,1,1)}sph(g,chrome,.03,.49,.42,.12,.7,.7,1.6)},
+ camper:g=>{shell(g,'cam',camS,camW,{rim:.012,on:[[(x,y,z)=>ab(y-.64)-.115,cream,.005],[(x,y,z)=>ab(y-.51)-.012,chrome,.011],[(x,y,z)=>mx(mx(box2(z,y-.37,.13,.05,.04),mx(ab(((z+.5)%.052)-.026)-.012,-1)),.4-x),dark,.008]]});rims(g,[.36,-.36],.385,.14);bump(g,.625,.19,.66,.036,.18);eye(g,.6,.38,.265,.08);for(const z of[.29,-.29])sph(g,tail,.05,-.6,.36,z,.5,1.4,1);
+  for(const x of[.12,-.12,-.36])rb(g,chrome,.022,.022,.5,x,.862,0,.01);for(const z of[.24,-.24])rb(g,chrome,.56,.022,.022,-.12,.872,z,.01);rb(g,M(0x9a5b2e),.24,.085,.27,-.2,.905,.05,.03)},
+ welle:g=>{shell(g,'wel',welS,welW,{rim:.01,rimM:seal,on:[[(x,y,z)=>mx(mx(.735-y,ab(z)-.235),ab((x+.62)%.09-.045)-.008),dark,.009],[(x,y,z)=>mx(mx(.42-y,mx(.2-x,x-.55)),ab(ab(z)-.075)-.012),dark,.006],[(x,y,z)=>mx(mx(.42-y,mx(.2-x,x-.55)),ab(z)-.012),dark,.006],[(x,y,z)=>mx(mx(ab(z)-.11,ab(y-.39)-.055),.52-x),chrome,.01]]});rims(g,[.4,-.4],.375,.14,hub);bump(g,.62,.2,.56,.026);
+  const bar=rb(g,chrome,.03,.03,.56,.5,.47,0,.012);for(const z of[.27,-.27]){sph(g,body,.085,.49,.5,z,1.1,1,1);sph(g,chrome,.08,.545,.505,z,.5,1,1);sph(g,lens,.064,.562,.507,z,.5,1,1);sph(g,tail,.038,-.585,.36,z,.6,1,1)}},
+ pappe:g=>{shell(g,'pap',papS,papW,{rim:.012,on:[[side(.4,.03,-.56,.42),cream,.008],[(x,y,z)=>mx(mx(box2(z,y-.345,.155,.055,.05),.4-x),-1),chrome,.01],[(x,y,z)=>mx(mx(box2(z,y-.345,.125,.034,.03),.4-x),ab(((z+.5)%.05)-.025)-.012),dark,.013]]});rims(g,[.37,-.36],.385,.145);bump(g,.605,.2,.64,.032);eye(g,.585,.41,.3,.083);for(const z of[.34,-.34]){sph(g,tail,.042,-.575,.41,z,.55,1.5,1);sph(g,M(0xff9a2a),.028,-.575,.31,z,.6,1,1)}for(const z of[1,-1]){cyl(g,chrome,.01,.01,.1,.22,.54,z*.36);sph(g,chrome,.038,.22,.595,z*.37,.55,.9,1.1)}}
+};
 const olM=new T.MeshBasicMaterial({color:0x1c2145,side:T.BackSide});olM.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normalize(normal)*.017;')};
 const outline=g=>{const L=[];g.traverse(o=>{if(o.isMesh&&!o.userData.no)L.push(o)});for(const o of L){const q=new T.Mesh(o.geometry,olM);if(!o.geometry.attributes.normal)continue;q.position.copy(o.position);q.quaternion.copy(o.quaternion);q.scale.copy(o.scale);q.userData.ol=1;o.parent.add(q)}};
 const K={
  std:g=>base(g),
  buckel:g=>buckel(g),
+ ...FLEET,
  taxi:g=>{base(g);rb(g,cream,.17,.13,.36,-.1,.89,0,.05);for(let i=0;i<4;i++)rb(g,dark,.176,.05,.04,-.1,.89,-.12+i*.08,.01);for(const z of[.44,-.44])for(let i=0;i<6;i++)rb(g,i%2?white:dark,.05,.06,.04,-.13+i*.05,.4,z,.005)},
  police:g=>{base(g);rb(g,dark,.14,.04,.46,-.1,.85,0,.02);rb(g,red,.13,.11,.2,-.1,.9,.12,.04);rb(g,blue,.13,.11,.2,-.1,.9,-.12,.04);for(const z of[.44,-.44])rb(g,white,.3,.12,.05,0,.38,z,.02)},
  sport:g=>{base(g);for(const z of[.09,-.09]){rb(g,white,.5,.03,.09,-.1,.832,z,.012);rb(g,white,.15,.03,.08,.475,.505,z,.012).rotation.z=-.42}for(const z of[.3,-.3])rb(g,dark,.05,.18,.04,-.5,.55,z,.01);rb(g,dark,.18,.04,.84,-.53,.65,0,.02)},

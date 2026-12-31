@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 – 2026-12-31
+
+- Sechs neue Grundmodelle, alles eigene Entwürfe: Kante (kantige Limousine), Pappe (Kompaktwagen), Kugel (Rollermobil), Welle (Landauto mit Rollverdeck), Flosse (Straßenkreuzer), Camper (Campingbus)
+- „Bunter Mix“: jede Farbe fährt ein anderes Modell; verdeckte Autos zeigen dabei ein neutrales Modell
+
 ## 1.4.0 – 2026-12-31
 
 - Neues Grundmodell „Buckel“: eigener Retro-Kleinwagen mit rundem Dach, seitlichen Lufteinlässen und Heckmotor-Schlitzen
