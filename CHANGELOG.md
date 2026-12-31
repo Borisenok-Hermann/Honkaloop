@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 – 2026-12-31
+
+- Neues Grundmodell „Buckel“: eigener Retro-Kleinwagen mit rundem Dach, seitlichen Lufteinlässen und Heckmotor-Schlitzen
+- Garage, Reiter „Autos“: Grundmodell für alle normalen Autos wählbar (Honki oder Buckel, kostenlos)
+
 ## 1.3.1 – 2026-12-30
 
 - Autos im Spiel ohne Antenne (die Kugel wirkte wie ein loser weißer Punkt)

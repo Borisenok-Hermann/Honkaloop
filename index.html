@@ -326,7 +326,7 @@ const PAL=['#ff3344','#ffc21f','#2b84ff','#1fc466','#9a4dff','#ff70c4','#f3f5fa'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='1.3.1';
+const VERSION='1.4.0';
 const FONT="'Lilita One',Nunito,ui-rounded,system-ui,sans-serif";
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -1027,6 +1027,7 @@ function fail(){state='fail';shake=.3;flash=1;banner={t:0,m:1.4,txt:'STAU!',sub:
 /* ---------- 3D-Autos: vorgerenderte Bilder, zur Laufzeit eingefärbt ----------
    CARS[art] = [Lack 32 Richtungen, Rest 32 Richtungen, Lack groß (vorn/hinten), Rest groß] */
 const FR=32,FW=176,HW=256,VU=1.8,IM={},TC=new Map();
+const BODIES=[{id:'std',n:'Honki',body:1},{id:'buckel',n:'Buckel',body:1}],baseKind=()=>{const b=save.sel.body||'std';return b!=='std'&&IM[b]&&IM[b].ok?b:'std'}; // Grundmodell für alle normalen Autos
 function loadKind(k){
   if(IM[k])return IM[k].ok;const e=IM[k]={ok:false,im:[]};
   const go=()=>{const d=(window.CARS||{})[k];if(!d)return;let n=0;e.im=d.map(u=>{const i=new Image();i.onload=()=>{if(++n===4){e.ok=true;if(S)warm();if(!$('ovShop').classList.contains('hide'))renderShop()}};i.src=u;return i})};
@@ -1057,7 +1058,7 @@ function sheet(k,col,paint,big,fr){ // eingefärbtes Blatt (oder ein einzelnes B
 }
 function warm(){ // Blätter für dieses Level nach und nach vorbereiten, alte verwerfen
   const pt=save.sel.paint,need=new Set();
-  for(const c of cars){const k=c.kind&&IM[c.kind]&&IM[c.kind].ok?c.kind:'std';need.add(k+c.col+pt)}
+  for(const c of cars){const k=c.kind&&IM[c.kind]&&IM[c.kind].ok?c.kind:baseKind();need.add(k+c.col+pt)}
   for(const k of[...TC.keys()])if(![...need].some(n=>k.startsWith(n)))TC.delete(k);
   const list=[...need];clearTimeout(warm.t);
   const step=()=>{const n=list.shift();if(!n)return;const i=n.indexOf('#');sheet(n.slice(0,i),n.slice(i,i+7),pt,true);sheet(n.slice(0,i),n.slice(i,i+7),pt,false);warm.t=setTimeout(step,4)};step();
@@ -1066,7 +1067,7 @@ const HIDC='#7c83a6';
 function drawCar(c,x,y,a,o){
   o=o||{};const u=cell*1.02,lift=o.lift||0;let sc=o.sc||1,sx=1,sy=1;
   if(c.pop>0){const k=c.pop/.3;sx=1+.14*Math.sin((1-k)*PI*2)*k;sy=1/sx}
-  let kind=c.kind||'std';if(c.hid)kind='std';loadKind(kind);if(!IM[kind].ok)kind='std';
+  let kind=!c.kind||c.hid?baseKind():c.kind;loadKind(kind);if(!IM[kind].ok)kind='std';
   const col=c.hid?HIDC:c.col,paint=c.hid?'std':(o.paint||save.sel.paint);
   a=((a%(PI*2))+PI*2)%(PI*2);
   const al=o.alpha??1;
@@ -1294,13 +1295,15 @@ function hornIcon(ctx,w,h,id){
   else if(id==='duck'){ctx.fillStyle='#ffd21f';ctx.beginPath();ctx.ellipse(cx-r*.2,cy+r*.15,r*.9,r*.6,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(cx+r*.35,cy-r*.35,r*.42,0,7);ctx.fill();ctx.fillStyle='#ff8a2a';ctx.beginPath();ctx.ellipse(cx+r*.85,cy-r*.28,r*.28,r*.13,0,0,7);ctx.fill();ctx.fillStyle='#1c2145';ctx.beginPath();ctx.arc(cx+r*.45,cy-r*.45,r*.07,0,7);ctx.fill()}
   else if(id==='melody'){ctx.fillStyle='#d6337a';for(const [x,y] of[[-.6,.35],[.2,.15]]){ctx.beginPath();ctx.ellipse(cx+x*r,cy+y*r,r*.28,r*.2,-.4,0,7);ctx.fill();ctx.fillRect(cx+x*r+r*.2,cy+y*r-r*1.05,r*.09,r*1.05)}ctx.fillRect(cx-.6*r+r*.2,cy-r*.75,r*.89,r*.16)}
 }
+const shopList=()=>shopTab==='car'?BODIES.concat(SHOP.car):SHOP[shopTab];
 function renderShop(){
   $('shopCoins').textContent=coins;
   [...$('seg').children].forEach(b=>b.classList.toggle('on',b.dataset.tab===shopTab));
-  $('note').textContent=shopTab==='horn'?'Tippe auf ein Bild, um die Hupe zu hören.':shopTab==='world'?'Die Welt wechselt sofort – mit eigener Landschaft und Stimmung.':shopTab==='paint'?'Der Lack gilt sofort für alle Autos, ihre Farbe bleibt erkennbar.':shopTab==='car'?'Gekaufte Fahrzeuge tauchen ab dem nächsten Level zwischen den anderen Autos auf. Ihre Farbe zählt wie immer.':'Die Spur zieht jedes Auto beim Fahren hinter sich her.';
-  const list=SHOP[shopTab];
+  $('note').textContent=shopTab==='horn'?'Tippe auf ein Bild, um die Hupe zu hören.':shopTab==='world'?'Die Welt wechselt sofort – mit eigener Landschaft und Stimmung.':shopTab==='paint'?'Der Lack gilt sofort für alle Autos, ihre Farbe bleibt erkennbar.':shopTab==='car'?'Honki oder Buckel: Wähle das Modell für alle normalen Autos. Gekaufte Fahrzeuge fahren ab dem nächsten Level zusätzlich mit.':'Die Spur zieht jedes Auto beim Fahren hinter sich her.';
+  const list=shopList();
   $('items').innerHTML=list.map((it,i)=>{
-    const own=owned(shopTab,it.id);let cls='buy',lbl;
+    const own=it.body||owned(shopTab,it.id);let cls='buy',lbl;
+    if(it.body){const on=(save.sel.body||'std')===it.id;return `<div class="it${on?' sel':''}"><canvas data-i="${i}"></canvas><b>${it.n}</b><button class="buy ${on?'cur':'ok'}" data-i="${i}">${on?'Gewählt':'Wählen'}</button></div>`}
     if(shopTab==='car'){if(own){const on=save.carsOn[it.id]!==false;cls+=on?' cur':' ok';lbl=on?'Aktiv':'Aus'}else{cls+=coins>=it.p?'':' no';lbl=COIN_SVG+it.p}}
     else{const sel=save.sel[shopTab]===it.id;if(sel){cls+=' cur';lbl='Gewählt'}else if(own){cls+=' ok';lbl='Wählen'}else{cls+=coins>=it.p?'':' no';lbl=COIN_SVG+it.p}}
     const sel=shopTab==='car'?own&&save.carsOn[it.id]!==false:save.sel[shopTab]===it.id;
@@ -1311,7 +1314,9 @@ function renderShop(){
 $('items').addEventListener('click',e=>{
   const cv=e.target.closest('canvas');if(cv&&shopTab==='horn'){au();playHorn(SHOP.horn[+cv.dataset.i].id);return}
   const b=e.target.closest('button');if(!b)return;au();
-  const it=SHOP[shopTab][+b.dataset.i],own=owned(shopTab,it.id);
+  const it=shopList()[+b.dataset.i];
+  if(it.body){save.sel.body=it.id;loadKind(it.id);warm();store();renderShop();return}
+  const own=owned(shopTab,it.id);
   if(!own){
     if(coins<it.p){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.innerHTML=`Noch ${it.p-coins}`;sfx.nope();setTimeout(renderShop,1100);return}
     coins-=it.p;save.coins=coins;save.owned[shopTab].push(it.id);
@@ -1644,6 +1649,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)lookForUpdate()});
 
 /* Was ist neu */
 const LOG=[
+  {v:'1.4.0',d:'31.12.2026',t:['Neues Auto „Buckel“: ein runder Retro-Kleinwagen mit Ohren und Heckmotor','Kostenlos in der Garage unter „Autos“: Wähle zwischen Honki und Buckel']},
   {v:'1.3.1',d:'30.12.2026',t:['Autos ohne Antenne, dadurch keine weißen Punkte mehr','Obere Leiste auf dem iPhone wieder scharf','Straße und Bordstein sauberer gezeichnet']},
   {v:'1.3.0',d:'30.12.2026',t:['Fünf neue Musikstücke: Ska, Bossa Nova, Swing, Orient und Soul','Alle Geräusche neu: tuckernde Spielzeugautos, Quietsche-Hupen und Bläserfanfaren','Neue Klänge für alle fünf Hupen']},
   {v:'1.2.0',d:'30.12.2026',t:['Honkaloop aktualisiert sich jetzt von selbst','„Was ist neu“ zeigt dir die Änderungen jeder Version']},
@@ -1672,7 +1678,7 @@ let rz=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAni
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>buildBg());
 window.honkaloop={state:()=>state,give:n=>{coins+=n;save.coins=coins;store();updHud()},level:n=>{hideAll();startLevel(n)},calm:()=>calm(),
   best:()=>bestMove(1500),head:j=>[qX(j),qy0],send:j=>sendQ(j),run:(t,d)=>{for(let i=0;i<t/d;i++)update(d)},info:()=>({lv,cap:S.cap,ring:load(),q:S.q.length,fps:clock}),raw:()=>S};
-loadKind('std');
+loadKind('std');loadKind(save.sel.body||'std');
 requestAnimationFrame(tick);
 }
 </script>
